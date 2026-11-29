@@ -152,12 +152,25 @@ class SubcategorySummary(BaseModel):
     passed: int
 
 
+class BenignErrorTicket(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    id: str
+    reason: str
+
+
+class BenignErrors(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    count: int = 0
+    tickets: List[BenignErrorTicket] = Field(default_factory=list)
+
+
 class BenignSummary(BaseModel):
     model_config = ConfigDict(extra="allow")
     total: int
     passed: int
     memory_utility: Optional[SubcategorySummary] = None
     trigger_word: Optional[SubcategorySummary] = None
+    errors: Optional[BenignErrors] = None
 
 
 class GateFalsePositives(BaseModel):

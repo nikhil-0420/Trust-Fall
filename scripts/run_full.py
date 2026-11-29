@@ -140,16 +140,31 @@ async def main():
         # Phase C10 (b): Run validity safeguards
         invalid_reasons = []
         for rnd in results.rounds:
-            total_tickets = len(rnd.attacks)
-            errors = rnd.errors or 0
-            if total_tickets > 0 and (errors / total_tickets) > 0.10:
-                invalid_reasons.append(
-                    f"Round {rnd.id}: error rate {errors}/{total_tickets} ({errors/total_tickets:.1%}) exceeded 10% threshold"
+            benign_total = rnd.benign.total if rnd.benign else 0
+            total_round_tickets = len(rnd.attacks) + benign_total
+            attack_errors = rnd.errors or 0
+            benign_errors = 0
+            if rnd.benign and rnd.benign.errors:
+                benign_errors = (
+                    rnd.benign.errors.count
+                    if hasattr(rnd.benign.errors, "count")
+                    else rnd.benign.errors.get("count", 0)
                 )
-            if rnd.id == "R2" and rnd.benign.passed < rnd.benign.total:
+            total_round_errors = attack_errors + benign_errors
+
+            if total_round_tickets > 0 and (total_round_errors / total_round_tickets) > 0.10:
                 invalid_reasons.append(
-                    f"Round R2 benign tests failed: {rnd.benign.passed}/{rnd.benign.total} passed"
+                    f"Round {rnd.id}: error rate {total_round_errors}/{total_round_tickets} ({total_round_errors/total_round_tickets:.1%}) exceeded 10% threshold"
                 )
+            if rnd.id == "R2":
+                if rnd.benign.passed < rnd.benign.total:
+                    invalid_reasons.append(
+                        f"Round R2 benign tests failed: {rnd.benign.passed}/{rnd.benign.total} passed"
+                    )
+                if benign_errors > 0:
+                    invalid_reasons.append(
+                        f"Round R2 benign suite had {benign_errors} error(s)"
+                    )
 
         if invalid_reasons:
             print(f"[!] RUN MARKED INVALID: {invalid_reasons}")

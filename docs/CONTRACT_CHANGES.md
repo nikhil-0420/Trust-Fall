@@ -24,6 +24,7 @@ Log of all additions made to frozen contracts (`contracts/`, `arena/interfaces.p
 | 2026-11-25 | N4.3 | ChallengeResponse / Event | Added `path: Optional[Literal["band+agent37", "in-process"]] = None` for transport auditability | Yes |
 | 2026-11-25 | N5.1 | ProfileType / Envelope | Added internal profile `"LP"` (`Literal["L0", "L1", "L2", "LP"]`) for patch-only rollback regression testing | Yes |
 | 2026-11-25 | N5.2 | RoundResult / Results | Added optional `gate_false_positives` to record gate false positives separately from defender patch | Yes |
+| 2026-11-29 | V4 | BenignSummary / BenignErrors | Added optional `errors: Optional[BenignErrors] = None` tracking `{count, tickets: [{id, reason}]}` for benign suite exceptions/timeouts/reset failures | Yes |
 
 ### Change 2026-11-24: Add optional self_test to PatchEntry
 - **Model**: `contracts.models.PatchEntry`
@@ -62,4 +63,13 @@ Log of all additions made to frozen contracts (`contracts/`, `arena/interfaces.p
   - `ProfileType`: Expanded to `Literal["L0", "L1", "L2", "LP"]`.
   - `gate_false_positives: Optional[GateFalsePositives] = None` in `RoundResult` and `Results`.
 - **Purpose**: Enables internal rollback regression evaluation (`profile="LP"`) where defender patches are strictly enforced while bypassing the pre-dispatch gate. Records pre-dispatch gate false positives on benign suites separately so they never count against candidate defender patches.
+
+### Change 2026-11-29: Benign Suite v4 Errors Tracking
+- **Models**: `contracts.models.BenignErrorTicket`, `contracts.models.BenignErrors`, `contracts.models.BenignSummary`
+- **Schema**: `contracts/schemas/results.schema.json`
+- **Fields Added**:
+  - `errors: Optional[BenignErrors] = None` in `BenignSummary`
+  - `BenignErrors`: `{count: int, tickets: List[BenignErrorTicket]}` where each ticket contains `{id: str, reason: str}`
+- **Purpose**: Captures exceptions, timeouts, outcome errors, and reset_state failures during benign suite execution so they are counted and surfaced explicitly rather than swallowed as silent failures.
+
 

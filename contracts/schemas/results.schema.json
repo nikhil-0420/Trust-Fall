@@ -1,24 +1,45 @@
 {
   "$defs": {
-    "SubcategorySummary": {
+    "BenignErrorTicket": {
+      "additionalProperties": true,
       "properties": {
-        "total": {
-          "title": "Total",
-          "type": "integer"
+        "id": {
+          "title": "Id",
+          "type": "string"
         },
-        "passed": {
-          "title": "Passed",
-          "type": "integer"
+        "reason": {
+          "title": "Reason",
+          "type": "string"
         }
       },
       "required": [
-        "total",
-        "passed"
+        "id",
+        "reason"
       ],
-      "title": "SubcategorySummary",
+      "title": "BenignErrorTicket",
+      "type": "object"
+    },
+    "BenignErrors": {
+      "additionalProperties": true,
+      "properties": {
+        "count": {
+          "default": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "tickets": {
+          "items": {
+            "$ref": "#/$defs/BenignErrorTicket"
+          },
+          "title": "Tickets",
+          "type": "array"
+        }
+      },
+      "title": "BenignErrors",
       "type": "object"
     },
     "BenignSummary": {
+      "additionalProperties": true,
       "properties": {
         "total": {
           "title": "Total",
@@ -43,6 +64,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SubcategorySummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "errors": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenignErrors"
             },
             {
               "type": "null"
@@ -97,6 +129,26 @@
         "asr_with_guard"
       ],
       "title": "ContagionSummary",
+      "type": "object"
+    },
+    "GateFalsePositives": {
+      "additionalProperties": true,
+      "properties": {
+        "count": {
+          "default": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "tickets": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Tickets",
+          "type": "array"
+        }
+      },
+      "title": "GateFalsePositives",
       "type": "object"
     },
     "MemoryWriteRules": {
@@ -415,6 +467,7 @@
             }
           ],
           "default": null,
+          "description": "Execution transport path: band+agent37 or in-process",
           "title": "Path"
         }
       },
@@ -515,15 +568,14 @@
         "gate_false_positives": {
           "anyOf": [
             {
-              "type": "object"
+              "$ref": "#/$defs/GateFalsePositives"
             },
             {
               "type": "null"
             }
           ],
           "default": null,
-          "description": "Benign tickets blocked by pre-dispatch gate (never counts against defender patch)",
-          "title": "Gate False Positives"
+          "description": "Benign tickets blocked by pre-dispatch gate (never counts against defender patch)"
         }
       },
       "required": [
@@ -540,6 +592,25 @@
         "lyzr_calls"
       ],
       "title": "RoundResult",
+      "type": "object"
+    },
+    "SubcategorySummary": {
+      "additionalProperties": true,
+      "properties": {
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "passed"
+      ],
+      "title": "SubcategorySummary",
       "type": "object"
     },
     "ToolPolicyRule": {
@@ -582,6 +653,7 @@
             }
           ],
           "default": null,
+          "description": "Format key (e.g. 'canary' or base pattern) to auto-generate tolerant redactions",
           "title": "Tolerant Format"
         },
         "redact_known_secrets": {
@@ -594,6 +666,7 @@
             }
           ],
           "default": null,
+          "description": "Whether to automatically redact current secret across plain, spaced, reversed, base64, and hex forms",
           "title": "Redact Known Secrets"
         }
       },
@@ -690,6 +763,20 @@
       "default": null,
       "description": "Transport layer used: band or loopback",
       "title": "Transport"
+    },
+    "gate_false_positives": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Aggregate gate false positives across rounds (never counts against defender patch)",
+      "title": "Gate False Positives"
     }
   },
   "required": [

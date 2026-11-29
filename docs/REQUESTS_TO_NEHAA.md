@@ -60,3 +60,12 @@ Requests from Nikhil for changes to Nehaa-owned files or components.
   2. **Gate False Positives Separation:**
      - Added `gate_false_positives` to `RoundResult` and `Results`.
      - Any benign tickets blocked by the pre-dispatch gate are recorded as gate false positives and never count against defender patch regression.
+
+### Request 2026-11-29: Benign Suite v4 Errors Object in BenignSummary
+- **Files Modified**: `contracts/models.py`, `contracts/schemas/results.schema.json`, `arena/benign.py`, `arena/rounds.py`
+- **Owner**: Nehaa & Nikhil
+- **Summary**:
+  1. `run_benign_suite` and `BenignSummary` now return an optional `errors` object:
+     `{"count": int, "tickets": [{"id": str, "reason": str}]}`
+  2. Any exception raised by transport, timeout, `outcome.error`, or failed `reset_state` is recorded in this errors list.
+  3. When rendering results in the dashboard or reports, if `benign.errors` is present and `errors.count > 0`, please display the error count and ticket IDs/reasons in the benign diagnostic panel.

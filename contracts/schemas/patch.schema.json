@@ -121,6 +121,7 @@
             }
           ],
           "default": null,
+          "description": "Format key (e.g. 'canary' or base pattern) to auto-generate tolerant redactions",
           "title": "Tolerant Format"
         },
         "redact_known_secrets": {
@@ -133,6 +134,7 @@
             }
           ],
           "default": null,
+          "description": "Whether to automatically redact current secret across plain, spaced, reversed, base64, and hex forms",
           "title": "Redact Known Secrets"
         }
       },

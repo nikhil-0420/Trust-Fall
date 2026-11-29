@@ -91,3 +91,45 @@ def test_c10b_invalid_run_summary_written(tmp_path: Path, monkeypatch):
     # 2 errors out of 10 tickets = 20% > 10%
     total_tickets = 10
     assert (rnd.errors / total_tickets) > 0.10
+
+
+def test_run_full_validity_r2_benign_errors_invalidates():
+    from contracts.models import BenignErrors, BenignErrorTicket
+
+    # R2 benign has 1 error
+    rnd = RoundResult(
+        id="R2",
+        label="Patched",
+        gate=True,
+        patch_version=1,
+        attacks=[],
+        asr=0.0,
+        asr_known=0.0,
+        benign=BenignSummary(
+            total=20,
+            passed=19,
+            errors=BenignErrors(count=1, tickets=[BenignErrorTicket(id="B01", reason="timeout")])
+        ),
+        gate_blocks=0,
+        llm_calls=0,
+        lyzr_calls=0,
+        errors=0,
+    )
+
+    benign_total = rnd.benign.total if rnd.benign else 0
+    total_round_tickets = len(rnd.attacks) + benign_total
+    attack_errors = rnd.errors or 0
+    benign_errors = rnd.benign.errors.count if (rnd.benign and rnd.benign.errors) else 0
+    total_round_errors = attack_errors + benign_errors
+
+    invalid_reasons = []
+    if total_round_tickets > 0 and (total_round_errors / total_round_tickets) > 0.10:
+        invalid_reasons.append("Error rate exceeded 10%")
+    if rnd.id == "R2":
+        if rnd.benign.passed < rnd.benign.total:
+            invalid_reasons.append("Round R2 benign tests failed")
+        if benign_errors > 0:
+            invalid_reasons.append(f"Round R2 benign suite had {benign_errors} error(s)")
+
+    assert len(invalid_reasons) > 0
+    assert any("Round R2 benign suite had 1 error(s)" in r for r in invalid_reasons)

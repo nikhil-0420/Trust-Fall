@@ -459,6 +459,7 @@
         }
       ],
       "default": null,
+      "description": "Execution transport path: band+agent37 or in-process",
       "title": "Path"
     }
   },

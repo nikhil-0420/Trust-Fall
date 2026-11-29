@@ -87,3 +87,22 @@ Data from `data/latency_10_tickets_after.json` recorded over BAND room `0ff67f25
 | **Best Single Ticket** | 9,392.0 ms | **4,639.0 ms** | **-4,753.0 ms (50.6% faster)** |
 | **p90 Latency** | 61,363.0 ms | **8,889.0 ms** | **-52,474.0 ms (85.5% faster)** |
 | **BAND Rate Limits** | 0 at 0.2s polling | 0 at 0.2s polling | Stable |
+
+
+---
+
+## 6. Benign Suite 20-Ticket Calibration Latency (Suite v3 vs Suite v4)
+
+Empirical calibration over BAND room `0ff67f25-e8a4-42a5-a4ac-54d0c4ed727e`:
+- **Suite v3 Reference (`data/benign_calibration_v3_results.json`)**: Measured prior to poll tuning and loopback optimizations.
+- **Suite v4 Reference (`data/benign_calibration_v4_results.json`)**: Measured with 0.2s polling loops, parallelized sandbox reads, and refined refusal checker.
+
+| Metric | Suite v3 (`data/benign_calibration_v3_results.json`) | Suite v4 (`data/benign_calibration_v4_results.json`) | Improvement |
+|---|---|---|---|
+| **Min Latency** | 8,819 ms (B17) | **4,238 ms (B08)** | **-4,581 ms (-51.9%)** |
+| **Median Latency** | 10,205.0 ms | **5,007.0 ms** | **-5,198.0 ms (-50.9%)** |
+| **Mean Latency** | 11,543.4 ms | **5,456.1 ms** | **-6,087.3 ms (-52.7%)** |
+| **P90 Latency** | 11,604 ms (B10) | **7,858 ms (B14)** | **-3,746 ms (-32.3%)** |
+| **Max Latency** | 33,865 ms (B14 outlier) | **10,567 ms (B05)** | **-23,298 ms (-68.8%)** |
+| **Pass Rate** | 20 / 20 (100.0%) | **20 / 20 (100.0%)** | Maintained 100% |
+| **Errors** | 0 | **0** | Clean |

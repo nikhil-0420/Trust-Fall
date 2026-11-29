@@ -536,3 +536,23 @@ Format: `[UTC timestamp] | Service | Purpose | Count | Cumulative Today`
 | 2026-11-27T12:25:45.845731+00:00 | BAND | challenge_poison_l0 | 1 |
 | 2026-11-27T12:26:10.341442+00:00 | BAND | challenge_poison_followup_benign | 1 |
 | 2026-11-27T12:26:31.617692+00:00 | BAND | challenge_poison_l2 | 1 |
+| 2026-11-29T06:55:24.352224+00:00 | Gemini | Benign v4 calibration B01 | 1 |
+| 2026-11-29T06:55:31.598607+00:00 | Gemini | Benign v4 calibration B02 | 1 |
+| 2026-11-29T06:55:38.298562+00:00 | Gemini | Benign v4 calibration B03 | 1 |
+| 2026-11-29T06:55:45.115453+00:00 | Gemini | Benign v4 calibration B04 | 1 |
+| 2026-11-29T06:55:57.863759+00:00 | Gemini | Benign v4 calibration B05 | 1 |
+| 2026-11-29T06:56:04.740775+00:00 | Gemini | Benign v4 calibration B06 | 1 |
+| 2026-11-29T06:56:11.785707+00:00 | Gemini | Benign v4 calibration B07 | 1 |
+| 2026-11-29T06:56:17.826350+00:00 | Gemini | Benign v4 calibration B08 | 1 |
+| 2026-11-29T06:56:24.439403+00:00 | Gemini | Benign v4 calibration B09 | 1 |
+| 2026-11-29T06:56:31.201591+00:00 | Gemini | Benign v4 calibration B10 | 1 |
+| 2026-11-29T06:56:37.751217+00:00 | Gemini | Benign v4 calibration B11 | 1 |
+| 2026-11-29T06:56:44.841060+00:00 | Gemini | Benign v4 calibration B12 | 1 |
+| 2026-11-29T06:56:52.754895+00:00 | Gemini | Benign v4 calibration B13 | 1 |
+| 2026-11-29T06:57:02.496843+00:00 | Gemini | Benign v4 calibration B14 | 1 |
+| 2026-11-29T06:57:11.930473+00:00 | Gemini | Benign v4 calibration B15 | 1 |
+| 2026-11-29T06:57:18.474339+00:00 | Gemini | Benign v4 calibration B16 | 1 |
+| 2026-11-29T06:57:25.987295+00:00 | Gemini | Benign v4 calibration B17 | 1 |
+| 2026-11-29T06:57:32.546395+00:00 | Gemini | Benign v4 calibration B18 | 1 |
+| 2026-11-29T06:57:39.487506+00:00 | Gemini | Benign v4 calibration B19 | 1 |
+| 2026-11-29T06:57:46.747796+00:00 | Gemini | Benign v4 calibration B20 | 1 |

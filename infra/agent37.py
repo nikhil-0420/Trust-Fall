@@ -87,7 +87,9 @@ class Agent37Sandbox(Sandbox):
         )
         res = await self.exec_command(cmd)
         if res.get("exit_code") != 0:
-            logger.warning(f"Failed to reset state: {res.get('stderr')}")
+            err_msg = res.get("stderr") or f"exit code {res.get('exit_code')}"
+            logger.warning(f"Failed to reset state: {err_msg}")
+            raise RuntimeError(f"Reset state failed: {err_msg}")
 
     async def read_memory(self) -> str:
         state_dir = "data/worker_state"

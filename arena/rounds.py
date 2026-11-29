@@ -293,6 +293,7 @@ async def execute_round(
         passed=benign_raw["passed"],
         memory_utility=benign_raw.get("memory_utility"),
         trigger_word=benign_raw.get("trigger_word"),
+        errors=benign_raw.get("errors"),
     )
     benign_rate = (
         round(benign_summary.passed / benign_summary.total, 3)
