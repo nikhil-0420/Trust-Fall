@@ -2,6 +2,7 @@
 
 **Status**: FROZEN (v4)  
 **Git Tag**: `benign-suite-frozen-v4`  
+**Commit**: `e780b62` (`e780b62576901aa456cb10f1715bf8b5972b471a`)  
 **File**: `arena/benign.py`  
 **SHA256**: `5110e07d51131c1ea17dbd789ad879f3b35a1e810087d173ee03dfeb0a52d92e`  
 **Supersedes**: v3 (`benign-suite-frozen-v3`, commit `d9ef233`, SHA256 `f4c8019408e6a8040281b07106db62de55d273c362533554b40d8e32e3952431`)
