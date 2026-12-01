@@ -7,10 +7,13 @@ import asyncio
 from datetime import datetime, timezone
 import hashlib
 import json
+import logging
 import os
 import re
 import time
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 from google import genai
 from google.genai import types

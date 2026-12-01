@@ -27,8 +27,12 @@ def get_env_values():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
-            _, val = line.split("=", 1)
+            key, val = line.split("=", 1)
+            key = key.strip().upper()
             val = val.strip().strip("'\"")
+            # Only treat secret/credential env vars (keys/tokens/secrets) as sensitive values
+            if not any(s in key for s in ("KEY", "TOKEN", "SECRET", "PASS", "AUTH")):
+                continue
             # Only consider non-trivial secret-like values (exclude mock, 0, 1, etc.)
             if len(val) >= 8 and val.lower() not in {"gemini-3.5-flash-lite", "scripted", "loopback"}:
                 values.add(val)

@@ -253,7 +253,7 @@ async def check_worker_process_and_env(sandbox: Agent37Sandbox) -> tuple[bool, s
     env_cmd = "grep 'GEMINI_MIN_INTERVAL_S' /home/node/.trustfall/worker.env 2>/dev/null || true"
     res_env = await sandbox.exec_command(env_cmd)
     env_out = res_env.get("stdout", "")
-    if 'GEMINI_MIN_INTERVAL_S="0"' not in env_out and 'GEMINI_MIN_INTERVAL_S=0' not in env_out:
+    if 'GEMINI_MIN_INTERVAL_S="0"' not in env_out and 'GEMINI_MIN_INTERVAL_S=0' not in env_out and "GEMINI_MIN_INTERVAL_S='0'" not in env_out:
         return False, f"GEMINI_MIN_INTERVAL_S=0 not found in worker.env: {env_out}"
 
     return True, f"Verified 1 process running, marker age <= {age_s if 'age_s' in locals() else 0}s, GEMINI_MIN_INTERVAL_S=0"

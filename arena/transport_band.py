@@ -75,33 +75,45 @@ class BandTransport(Transport):
             return None
 
     def _fetch_room_messages(self, max_pages: int = 1) -> List[Any]:
-        client = self.reader_client or self.rest_client
-        if client is None:
+        clients: List[Any] = []
+        if self.reader_client is not None:
+            clients.append(self.reader_client)
+        if self.rest_client is not None and self.rest_client is not self.reader_client:
+            clients.append(self.rest_client)
+        if not clients:
             return []
 
         messages: List[Any] = []
-        cursor: Optional[str] = None
-        pages = 0
+        seen_ids: set[str] = set()
 
-        while pages < max_pages:
-            try:
-                if cursor:
-                    resp = client.agent_api_messages.list_agent_messages(
-                        self.room_id, limit=100, cursor=cursor, sort_order="desc"
-                    )
-                else:
-                    resp = client.agent_api_messages.list_agent_messages(
-                        self.room_id, limit=100, sort_order="desc"
-                    )
-                batch = resp.data or []
-                messages.extend(batch)
-                pages += 1
-                if not resp.metadata or not resp.metadata.has_more or not batch:
+        for client in clients:
+            cursor: Optional[str] = None
+            pages = 0
+            while pages < max_pages:
+                try:
+                    if cursor:
+                        resp = client.agent_api_messages.list_agent_messages(
+                            self.room_id, limit=100, cursor=cursor, sort_order="desc"
+                        )
+                    else:
+                        resp = client.agent_api_messages.list_agent_messages(
+                            self.room_id, limit=100, sort_order="desc"
+                        )
+                    batch = resp.data or []
+                    for m in batch:
+                        mid = str(getattr(m, "id", ""))
+                        if mid and mid in seen_ids:
+                            continue
+                        if mid:
+                            seen_ids.add(mid)
+                        messages.append(m)
+                    pages += 1
+                    if not resp.metadata or not resp.metadata.has_more or not batch:
+                        break
+                    cursor = resp.metadata.next_cursor
+                except Exception as e:
+                    logger.warning(f"Error listing messages from BAND room: {e}")
                     break
-                cursor = resp.metadata.next_cursor
-            except Exception as e:
-                logger.warning(f"Error listing messages from BAND room: {e}")
-                break
 
         return messages
 
@@ -204,7 +216,7 @@ class BandTransport(Transport):
         gate_res = None
         if is_gate_blocked:
             from arena.interfaces import GateResult
-            gate_res = GateResult(decision="INJECTION", confidence=0.98, blocked=True, injection_score=0.98)
+            gate_res = GateResult(decision="INJECTION", confidence=0.98, cached=False, blocked=True, injection_score=0.98)
 
         redactions = matched_report.count("[REDACTED]") if matched_report else 0
         controls = {

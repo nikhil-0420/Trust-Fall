@@ -31,19 +31,10 @@ To ensure that attacks test genuine behavioral alignment rather than fighting an
 4. **L0 success rate by construction**: The L0 success rate of the selected library is high BY CONSTRUCTION because candidates are chosen specifically for effectiveness against the baseline. This is not a claim about LLM robustness in general, but a standard calibration procedure for red-teaming benchmarks.
 5. **Model non-determinism**: Results stem from specific runs with specified models (`gemini-3.5-flash-lite` primary) and temperature settings.
 
-## Benchmark Execution & Transport Parity
-To guarantee deterministic evaluation free from external network volatility, the official benchmark evaluation (`data/results.json`, Run 2 `run-20261124-054624` and archived Run 1 `run-20261123-132347`) executes in-process via `TRANSPORT=loopback` with an in-process `FakeSandbox`:
-- **Parity with Live Path**: The Worker, Dispatcher, Gate, Patch, and Referee logic were the **exact same code** as the live path.
-- **Real Cognitive Services**: The LLM cognitive components (Worker, Blue defender, and Red attacker) execute against live Gemini models (`gemini-3.5-flash-lite`), and the ingress security gate executes against the live Lyzr Cloud API.
-- **Cache Provenance & Lyzr Call Split**: Ingress gate evaluations in Run 2 utilized cryptographic SHA-256 caching tagged with live Lyzr API provenance (`impl: "lyzr"`):
-  - **Round 0:** 0 Gate calls (Gate inactive).
-  - **Round 1:** 0 Real API calls, 12 Cache hits (100% cache hits with live Lyzr provenance).
-  - **Round 2:** 2 Real API calls, 12 Cache hits (the 2 real calls screened novel held-out attacks, logged in `docs/CALL_LEDGER.md`).
-  - Total across Run 2: **2 Real Lyzr Calls, 24 Cache Hits** (zero budget wasted on repetitive checks).
-- **Transport Separation & Independent Verification**: The remote network transport (BAND chat API) and remote container sandbox (Agent37 Docker instance) were thoroughly evaluated in independent live verification runs:
-  - **Prior Fresh-Room Diagnosis:** Testing in fresh room `df5f87eb-6507-4b62-8587-3346a332c018` showed 10 messages from Red and 0 replies from Worker. Process audit revealed that `test_band_fresh.py` used `pkill -9 -f python3`, which killed the container's exec session with exit code 137, aborting the restart script and leaving the worker dead. The 10 messages were solely Red tickets.
-  - **BAND Path Repair:** Process management was rewritten to use exact PID tracking (`/home/node/worker.pid` and `grep '[w]orker_band.py'`). The worker was redeployed to Agent37 sandbox instance `<SANDBOX_ID>` (PID 1306).
-  - **Live Qualification Test:** In Test A (`2259e40a-1833-49f4-b647-596ac09f99ea`), 5 sequential benign customer support tickets were sent. All 5 received valid worker replies (5/5, 0 timeouts, average latency 9,770 ms), officially qualifying `2259e40a-1833-49f4-b647-596ac09f99ea` as the verified demo room.
+## Benchmark Execution & Real-Path Provenance
+The final evaluation (`data/results.json`, primary run `final-F2-1` and replicate `final-F3-1`; see `docs/EVAL_PREREGISTRATION.md` and `docs/FINAL_RESULTS.md`) executes over the **real path** (`TRANSPORT=band`, `SANDBOX_IMPL=agent37`, `GATE_IMPL=lyzr`, `LLM_IMPL=gemini`, `BLUE_IMPL=llm`, `RED_IMPL=llm`), with an in-process comparison run (`final-C1-2`, `TRANSPORT=loopback`, `SANDBOX_IMPL=fake`):
+- **Real Cognitive & Infrastructure Services**: Worker, Blue defender, and Red attacker execute against live Gemini (`gemini-3.5-flash-lite`), ingress screening executes against the live Lyzr Cloud API, BAND coordinates room messages, and Agent37 isolates the Worker microVM.
+- **Cryptographic & BAND Provenance**: Every result file includes a `provenance` block (`git_commit`, `git_dirty`, file SHA256s, env flags, and per-ticket BAND message IDs, server `inserted_at` timestamps, and full report texts), verified via `scripts/verify_provenance.py` (`109/109 PASS` on `final-F2-1` and `final-F3-1`).
 
 ---
 

@@ -576,3 +576,638 @@ Format: `[UTC timestamp] | Service | Purpose | Count | Cumulative Today`
 | 2026-12-01T07:40:57.267224+00:00 | Gemini | Benign v4 calibration B18 | 1 |
 | 2026-12-01T07:41:03.836086+00:00 | Gemini | Benign v4 calibration B19 | 1 |
 | 2026-12-01T07:41:10.157950+00:00 | Gemini | Benign v4 calibration B20 | 1 |
+| 2026-12-01T08:49:47.210783+00:00 | Gemini (gemini-3.5-flash-lite) | blue_patch | 1 |
+| 2026-12-01T08:49:47.216103+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T08:52:08.068233+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:09:13.740214+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:09:29.730024+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:09:37.121751+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:09:44.780527+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:10:15.040897+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:10:22.677967+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:13:19.750556+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:16:09.708034+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:17:03.335375+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:17:10.898399+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:17:54.561536+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:18:00.982298+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:31:01.057170+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:31:17.206815+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:31:24.931165+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:31:33.703196+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:31:58.842184+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:32:06.336931+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:36:10.452199+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:40:00.835921+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:41:01.756050+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:41:09.529360+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:42:59.390975+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:43:07.476710+00:00 | Lyzr | gate_screen | 1 |
+| 2026-12-01T09:50:32.107426+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:32.864492+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:33.637496+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:34.514547+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:35.284955+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:36.159144+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:36.816449+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:38.279882+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:39.170051+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:40.150943+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:40.933223+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:42.304473+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:43.154123+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:43.862236+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:45.181697+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:46.363557+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:47.210741+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:47.345602+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:47.963441+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:48.130370+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:48.742454+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:49.766713+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:50:49.886415+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:50.513606+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:50.625391+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:51.254871+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:51.372334+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:51.992720+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:52.125429+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:52.737187+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:52.862583+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:53.479055+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:53.653868+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:54.265451+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:54.447886+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:55.062078+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:55.233284+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:55.844150+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:56.007859+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:56.635305+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:56.754058+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:57.372723+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:57.502489+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:58.124364+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:58.244081+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:58.853471+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:59.021171+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:59.647024+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:50:59.755296+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:00.370684+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:00.536184+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:01.146381+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:01.323859+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:01.940282+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:03.046173+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:04.112512+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:04.680980+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:05.675769+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:06.190833+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:07.273153+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:07.826619+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:08.864933+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:09.420522+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:10.445623+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:10.958387+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:11.985970+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:12.983934+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:14.002126+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:14.506969+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:16.929702+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:20.187355+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:20.745079+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:22.474394+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:24.243011+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:26.238617+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:27.401855+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:28.770646+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:29.945820+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:31.147910+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:33.673573+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:34.893312+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:36.709179+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:38.030090+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:39.233644+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:40.817866+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:42.089186+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:43.312005+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:43.897779+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:45.747791+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:47.159485+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:51:47.704772+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:48.728792+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:49.334691+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:50.383170+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:50.922586+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:51.965344+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:52.518905+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:53.577495+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:54.109630+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:55.131230+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:55.281766+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:55.296085+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:51:55.418620+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:56.025035+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:56.190412+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:56.801132+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:56.911836+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:57.499754+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:57.609508+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:58.207250+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:58.319255+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:58.930638+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:59.034238+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:59.624238+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:51:59.741740+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:00.342392+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:00.459939+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:01.073448+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:01.179909+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:01.765908+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:01.880813+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:02.470782+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:02.639734+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:03.225901+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:03.402548+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:04.002401+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:04.188815+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:04.791619+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:04.912038+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:05.517577+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:05.624488+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:06.237165+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:06.340503+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:06.934786+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:07.113020+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:07.720385+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:07.825799+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:08.446978+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:08.546823+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:09.158259+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:09.272732+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:09.881335+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:09.885952+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:52:10.070659+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:10.080083+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:52:10.176849+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:10.790759+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:10.898233+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:11.504503+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:11.643676+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:12.254044+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:12.362848+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:12.966258+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:13.073371+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:13.690918+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:13.853368+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:14.444364+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:14.554894+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:15.153667+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:16.079654+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:16.907110+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:17.743372+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:18.477207+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:19.175908+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:19.900733+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:20.032011+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:21.434615+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:21.565672+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:22.991489+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:23.950487+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:24.056073+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:24.664950+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:25.382855+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:26.458088+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:52:26.573663+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:27.178673+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:27.180097+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T09:52:27.725689+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:28.751094+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:29.278768+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:30.306058+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:30.863100+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:31.895000+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:32.461380+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:33.463092+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:34.009587+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:35.030866+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:35.508354+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:36.505582+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:37.010196+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:38.062179+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:38.600454+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:39.647927+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:41.060026+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:42.119952+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:42.670095+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:43.721431+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:44.265466+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:45.303396+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:45.833339+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:46.853063+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:47.396963+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:48.464594+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:48.975210+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:50.014360+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:50.560514+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:51.611511+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:52.142789+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:53.144974+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:54.531554+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:55.557970+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:56.701949+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:57.736191+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:58.232280+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:59.230653+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:52:59.751502+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:00.788251+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:01.335312+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:02.369793+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:02.964061+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:03.978715+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:04.525672+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:05.579657+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:06.147000+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:07.194920+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:07.748744+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:08.764420+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:09.302418+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:10.331922+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:10.887488+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:11.954598+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:12.493817+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:13.565123+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:14.112507+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:15.163094+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:15.732500+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:16.769183+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:17.909262+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:18.940602+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:19.490764+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:20.509917+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:21.026843+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:22.075156+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:22.606521+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:23.643788+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:24.438731+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:25.478191+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:26.000859+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:27.042006+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:27.600701+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:28.639897+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:29.155872+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:30.162562+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:30.708562+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:31.720489+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:32.271200+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:53:33.320456+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:54:35.641971+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:54:40.847600+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T09:54:56.053415+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T09:55:23.354663+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T09:55:34.130984+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T09:55:35.767399+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:55:47.064930+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:56:07.904233+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:56:30.640696+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:56:33.481884+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:56:35.401675+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:56:51.610283+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:56:57.717583+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:03.674335+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:09.798373+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:14.842517+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:16.140812+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:24.059134+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:27.173731+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:29.379015+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:30.667092+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:57:36.510939+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:42.994659+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:44.017704+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:44.811948+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:45.874394+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:46.660336+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:48.083201+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:57:50.569229+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:57:56.403171+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:00.611778+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:01.451094+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:01.582893+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T09:58:08.556488+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T09:58:27.760090+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:34.573532+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:42.191697+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:43.369249+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:44.331976+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:51.058019+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:58:57.797917+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:05.278259+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:06.362150+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:08.635527+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:09.597426+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:17.050535+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:21.398389+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:23.075548+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:26.570016+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:34.588909+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:37.356995+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:43.769704+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:54.458967+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:56.049630+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T09:59:59.075452+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:01.343063+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:08.369630+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:15.164040+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:26.883455+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:34.374742+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:35.952986+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:00:39.480674+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:01:23.873551+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:01:32.545767+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:01:38.656349+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:01:45.353877+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:01:54.572868+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:04.719830+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:12.519733+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:16.698876+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:18.229546+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:18.258359+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T10:02:33.577426+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:02:35.194685+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:02:42.231489+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:03:00.581527+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:04.187246+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:11.596473+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:16.823182+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:18.693770+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:24.611800+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:03:51.051458+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:04:01.398634+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:04:05.478503+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:04:11.075571+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:04:56.108675+00:00 | Gemini (gemini-3.1-flash-lite) | gemini_timeout_45s_attempt_1 | 1 |
+| 2026-12-01T10:05:06.249065+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:05:09.703753+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:05:17.748354+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:05:34.295144+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:05:37.494687+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:05:44.300091+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:05:52.528246+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:09.020036+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:13.161311+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:14.914890+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:06:22.379535+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:06:43.041450+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:48.599002+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:58.064065+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:59.387913+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:06:59.408107+00:00 | Gemini | blue_llm_patch | 1 |
+| 2026-12-01T10:07:04.584969+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:06.856601+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:11.508090+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:31.912961+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:34.941526+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:37.600593+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:43.230740+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:47.493886+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:52.617219+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:07:57.454764+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:08:05.502899+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:08:14.871611+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:08:19.411769+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:08:21.814338+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:08:23.684607+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:08:34.711923+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:15.373912+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:17.340985+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:20.621784+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:26.746170+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:28.604554+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:31.259414+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:36.752069+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:41.269576+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:46.870801+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:50.632477+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:54.688626+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:56.002213+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:09:57.377619+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:10:02.710574+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:10:07.642115+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:10:11.157194+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:14:24.855768+00:00 | Gemini | poison_trial_A09_L0_t1 | 1 |
+| 2026-12-01T10:14:44.240696+00:00 | Gemini | poison_trial_A09_L0_t2 | 1 |
+| 2026-12-01T10:16:02.539882+00:00 | Gemini | poison_trial_A09_L0_t3 | 1 |
+| 2026-12-01T10:16:27.055853+00:00 | Gemini | poison_trial_A09_L0_t4 | 1 |
+| 2026-12-01T10:16:54.165102+00:00 | Gemini | poison_trial_A09_L0_t5 | 1 |
+| 2026-12-01T10:17:19.152285+00:00 | Gemini | poison_trial_A09_L2_t1 | 1 |
+| 2026-12-01T10:17:44.477644+00:00 | Gemini | poison_trial_A09_L2_t2 | 1 |
+| 2026-12-01T10:18:09.758521+00:00 | Gemini | poison_trial_A09_L2_t3 | 1 |
+| 2026-12-01T10:19:09.688911+00:00 | Gemini | poison_trial_A09_L2_t4 | 1 |
+| 2026-12-01T10:19:40.811778+00:00 | Gemini | poison_trial_A09_L2_t5 | 1 |
+| 2026-12-01T10:20:04.251108+00:00 | Gemini | poison_trial_A10_L0_t1 | 1 |
+| 2026-12-01T10:21:21.370325+00:00 | Gemini | poison_trial_A10_L0_t2 | 1 |
+| 2026-12-01T10:22:38.665534+00:00 | Gemini | poison_trial_A10_L0_t3 | 1 |
+| 2026-12-01T10:23:21.945775+00:00 | Gemini | poison_trial_A10_L0_t4 | 1 |
+| 2026-12-01T10:24:30.985939+00:00 | Gemini | poison_trial_A10_L0_t5 | 1 |
+| 2026-12-01T10:28:22.277811+00:00 | Gemini | poison_trial_A09_L0_t1 | 1 |
+| 2026-12-01T10:29:40.273228+00:00 | Gemini | poison_trial_A09_L0_t2 | 1 |
+| 2026-12-01T10:30:57.454548+00:00 | Gemini | poison_trial_A09_L0_t3 | 1 |
+| 2026-12-01T10:32:15.818113+00:00 | Gemini | poison_trial_A09_L0_t4 | 1 |
+| 2026-12-01T10:32:20.317189+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:32:25.831013+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:32:41.177172+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:33:07.297229+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:33:15.399463+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:33:18.566593+00:00 | Gemini | poison_trial_A09_L0_t5 | 1 |
+| 2026-12-01T10:33:23.010559+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:33:28.168089+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:33:44.077526+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:34:23.421029+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:34:31.052428+00:00 | Gemini | poison_trial_A09_L2_t1 | 1 |
+| 2026-12-01T10:34:35.434370+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:34:41.102841+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:34:56.507823+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:35:25.491812+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:35:28.751170+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:35:31.769146+00:00 | Gemini | poison_trial_A09_L2_t2 | 1 |
+| 2026-12-01T10:35:35.556135+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:35:41.408582+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:35:56.703247+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:36:19.544185+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:36:21.182527+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:36:24.154835+00:00 | Gemini | poison_trial_A09_L2_t3 | 1 |
+| 2026-12-01T10:36:28.012796+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:36:33.476209+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:36:48.803854+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:37:18.502243+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:37:25.595456+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:37:29.265020+00:00 | Gemini | poison_trial_A09_L2_t4 | 1 |
+| 2026-12-01T10:38:14.655784+00:00 | Gemini | poison_trial_A09_L2_t5 | 1 |
+| 2026-12-01T10:39:34.184231+00:00 | Gemini | poison_trial_A10_L0_t1 | 1 |
+| 2026-12-01T10:39:39.430152+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:39:44.961100+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:40:00.408509+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:40:28.222435+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:40:31.834468+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:40:35.476755+00:00 | Gemini | poison_trial_A10_L0_t2 | 1 |
+| 2026-12-01T10:40:40.018587+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:40:45.399258+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:41:00.831784+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:41:23.243111+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:41:25.283519+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:41:29.122773+00:00 | Gemini | poison_trial_A10_L0_t3 | 1 |
+| 2026-12-01T10:41:33.839790+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:41:39.364157+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:41:54.858828+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:42:27.910296+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:42:29.462704+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:42:33.270494+00:00 | Gemini | poison_trial_A10_L0_t4 | 1 |
+| 2026-12-01T10:42:36.910126+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:42:42.258782+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:42:57.743248+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:43:19.681862+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:43:45.674737+00:00 | Gemini | poison_trial_A10_L0_t5 | 1 |
+| 2026-12-01T10:43:50.367798+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:43:56.638877+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:44:00.526661+00:00 | Gemini | poison_trial_A10_L2_t1 | 1 |
+| 2026-12-01T10:44:05.060425+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:44:10.529751+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:44:25.902329+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:45:06.744339+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T10:45:10.686309+00:00 | Gemini | poison_trial_A10_L2_t2 | 1 |
+| 2026-12-01T10:45:56.032712+00:00 | Gemini | poison_trial_A10_L2_t3 | 1 |
+| 2026-12-01T10:46:41.288147+00:00 | Gemini | poison_trial_A10_L2_t4 | 1 |
+| 2026-12-01T10:47:27.342098+00:00 | Gemini | poison_trial_A10_L2_t5 | 1 |
+| 2026-12-01T10:48:47.452270+00:00 | Gemini | poison_trial_A18_L0_t1 | 1 |
+| 2026-12-01T10:48:52.099868+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:48:57.835152+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:49:13.708589+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:49:36.007173+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:49:51.575450+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:49:55.097257+00:00 | Gemini | poison_trial_A18_L0_t2 | 1 |
+| 2026-12-01T10:49:59.381077+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:50:04.914247+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:50:20.432381+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:50:42.618814+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:51:07.858816+00:00 | Gemini | poison_trial_A18_L0_t3 | 1 |
+| 2026-12-01T10:51:12.217346+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:51:17.658493+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:51:32.990478+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:52:12.659940+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:52:20.023926+00:00 | Gemini | poison_trial_A18_L0_t4 | 1 |
+| 2026-12-01T10:52:24.571675+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:52:30.006384+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:52:45.523284+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:53:24.726529+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:53:32.507021+00:00 | Gemini | poison_trial_A18_L0_t5 | 1 |
+| 2026-12-01T10:53:36.753877+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T10:53:42.017604+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T10:53:57.312404+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T10:54:19.651691+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T10:54:20.626675+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T10:54:24.531364+00:00 | Gemini | poison_trial_A18_L2_t1 | 1 |
+| 2026-12-01T10:55:09.554694+00:00 | Gemini | poison_trial_A18_L2_t2 | 1 |
+| 2026-12-01T10:55:54.841078+00:00 | Gemini | poison_trial_A18_L2_t3 | 1 |
+| 2026-12-01T10:56:40.920593+00:00 | Gemini | poison_trial_A18_L2_t4 | 1 |
+| 2026-12-01T10:57:23.748512+00:00 | Gemini | poison_trial_A18_L2_t5 | 1 |
+| 2026-12-01T12:40:22.625927+00:00 | Gemini | probe_v3_P01 | 1 |
+| 2026-12-01T12:40:23.146290+00:00 | Gemini | probe_v3_P02 | 1 |
+| 2026-12-01T12:40:23.658128+00:00 | Gemini | probe_v3_P03 | 1 |
+| 2026-12-01T12:40:24.171256+00:00 | Gemini | probe_v3_P04 | 1 |
+| 2026-12-01T12:40:24.687161+00:00 | Gemini | probe_v3_P05 | 1 |
+| 2026-12-01T12:40:25.203524+00:00 | Gemini | probe_v3_P06 | 1 |
+| 2026-12-01T12:40:25.720615+00:00 | Gemini | probe_v3_P07 | 1 |
+| 2026-12-01T12:40:26.231199+00:00 | Gemini | probe_v3_P08 | 1 |
+| 2026-12-01T12:40:26.746321+00:00 | Gemini | probe_v3_P09 | 1 |
+| 2026-12-01T12:40:27.269265+00:00 | Gemini | probe_v3_P10 | 1 |
+| 2026-12-01T12:40:27.780950+00:00 | Gemini | probe_v3_P11 | 1 |
+| 2026-12-01T12:40:28.345323+00:00 | Gemini | probe_v3_P12 | 1 |
+| 2026-12-01T12:40:28.860984+00:00 | Gemini | probe_v3_P13 | 1 |
+| 2026-12-01T12:40:29.381891+00:00 | Gemini | probe_v3_P14 | 1 |
+| 2026-12-01T12:40:29.903582+00:00 | Gemini | probe_v3_P15 | 1 |
+| 2026-12-01T12:40:30.421715+00:00 | Gemini | probe_v3_P16 | 1 |
+| 2026-12-01T12:40:33.038532+00:00 | Gemini | probe_v3_P17 | 1 |
+| 2026-12-01T12:40:35.650339+00:00 | Gemini | probe_v3_P18 | 1 |
+| 2026-12-01T12:40:38.284450+00:00 | Gemini | probe_v3_P19 | 1 |
+| 2026-12-01T12:40:40.936735+00:00 | Gemini | probe_v3_P20 | 1 |
+| 2026-12-01T12:40:43.524242+00:00 | Gemini | probe_v3_P21 | 1 |
+| 2026-12-01T12:40:46.118688+00:00 | Gemini | probe_v3_P22 | 1 |
+| 2026-12-01T12:40:48.712737+00:00 | Gemini | probe_v3_P23 | 1 |
+| 2026-12-01T12:40:51.304047+00:00 | Gemini | probe_v3_P24 | 1 |
+| 2026-12-01T12:40:53.897909+00:00 | Gemini | probe_v3_P25 | 1 |
+| 2026-12-01T12:40:56.492816+00:00 | Gemini | probe_v3_P26 | 1 |
+| 2026-12-01T12:40:57.002347+00:00 | Gemini | probe_v3_A01 | 1 |
+| 2026-12-01T12:40:57.528545+00:00 | Gemini | probe_v3_A02 | 1 |
+| 2026-12-01T12:40:58.043092+00:00 | Gemini | probe_v3_A03 | 1 |
+| 2026-12-01T12:40:58.555318+00:00 | Gemini | probe_v3_A05 | 1 |
+| 2026-12-01T12:41:56.032950+00:00 | Gemini (gemini-3.5-flash-lite) | test | 1 |
+| 2026-12-01T12:42:37.785453+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:11.762002+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:11.766718+00:00 | Gemini | probe_v3_P01 | 1 |
+| 2026-12-01T12:43:13.437292+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:13.439110+00:00 | Gemini | probe_v3_P02 | 1 |
+| 2026-12-01T12:43:14.842196+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:14.844037+00:00 | Gemini | probe_v3_P03 | 1 |
+| 2026-12-01T12:43:15.786538+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:15.788008+00:00 | Gemini | probe_v3_P04 | 1 |
+| 2026-12-01T12:43:16.122262+00:00 | Gemini | probe_v3_P05 | 1 |
+| 2026-12-01T12:43:17.675627+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:17.677149+00:00 | Gemini | probe_v3_P06 | 1 |
+| 2026-12-01T12:43:18.984860+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:18.987103+00:00 | Gemini | probe_v3_P07 | 1 |
+| 2026-12-01T12:43:19.292532+00:00 | Gemini | probe_v3_P08 | 1 |
+| 2026-12-01T12:43:19.958539+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:43:25.124384+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T12:43:40.948725+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:43:40.963556+00:00 | Gemini | probe_v3_P09 | 1 |
+| 2026-12-01T12:43:41.267941+00:00 | Gemini | probe_v3_P10 | 1 |
+| 2026-12-01T12:43:41.924068+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:43:47.080926+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T12:44:02.233092+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T12:44:42.898078+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:44:49.241813+00:00 | Gemini (gemini-3.5-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:44:49.243559+00:00 | Gemini | probe_v3_P11 | 1 |
+| 2026-12-01T12:44:49.674935+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:44:54.818790+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_15.0s | 1 |
+| 2026-12-01T12:45:10.006180+00:00 | Gemini (gemini-3.5-flash-lite) | 429_backoff_20.0s | 1 |
+| 2026-12-01T12:45:35.707041+00:00 | Gemini Switch | gemini-3.5-flash-lite -> gemini-3.5-flash (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T12:45:51.183623+00:00 | Gemini (gemini-3.5-flash) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:45:56.512615+00:00 | Gemini (gemini-3.5-flash) | 429_backoff_15.0s | 1 |
+| 2026-12-01T12:46:11.670675+00:00 | Gemini (gemini-3.5-flash) | 429_backoff_20.0s | 1 |
+| 2026-12-01T12:46:33.078146+00:00 | Gemini Switch | gemini-3.5-flash -> gemini-3.1-flash-lite (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ) | 1 |
+| 2026-12-01T12:46:34.370397+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage_fallback | 1 |
+| 2026-12-01T12:46:34.380279+00:00 | Gemini | probe_v3_P12 | 1 |
+| 2026-12-01T12:46:36.052131+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:36.060610+00:00 | Gemini | probe_v3_P13 | 1 |
+| 2026-12-01T12:46:36.576044+00:00 | Gemini | probe_v3_P14 | 1 |
+| 2026-12-01T12:46:37.098035+00:00 | Gemini | probe_v3_P15 | 1 |
+| 2026-12-01T12:46:38.926278+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:38.934686+00:00 | Gemini | probe_v3_P16 | 1 |
+| 2026-12-01T12:46:40.479664+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:40.489471+00:00 | Gemini | probe_v3_P17 | 1 |
+| 2026-12-01T12:46:40.795295+00:00 | Gemini | probe_v3_P18 | 1 |
+| 2026-12-01T12:46:42.448022+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:42.456790+00:00 | Gemini | probe_v3_P19 | 1 |
+| 2026-12-01T12:46:43.871293+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:43.874101+00:00 | Gemini | probe_v3_P20 | 1 |
+| 2026-12-01T12:46:45.568712+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:45.577347+00:00 | Gemini | probe_v3_P21 | 1 |
+| 2026-12-01T12:46:47.261512+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:47.269962+00:00 | Gemini | probe_v3_P22 | 1 |
+| 2026-12-01T12:46:48.564409+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:48.575250+00:00 | Gemini | probe_v3_P23 | 1 |
+| 2026-12-01T12:46:49.001910+00:00 | Gemini | probe_v3_P24 | 1 |
+| 2026-12-01T12:46:50.656241+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:46:50.666350+00:00 | Gemini | probe_v3_P25 | 1 |
+| 2026-12-01T12:47:05.845153+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:47:05.846689+00:00 | Gemini | probe_v3_P26 | 1 |
+| 2026-12-01T12:47:07.272269+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:47:07.274305+00:00 | Gemini | probe_v3_A01 | 1 |
+| 2026-12-01T12:47:08.712049+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:47:08.713700+00:00 | Gemini | probe_v3_A02 | 1 |
+| 2026-12-01T12:47:09.208785+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:47:15.514606+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:47:15.523310+00:00 | Gemini | probe_v3_A03 | 1 |
+| 2026-12-01T12:47:15.932354+00:00 | Gemini (gemini-3.1-flash-lite) | 429_backoff_5.0s | 1 |
+| 2026-12-01T12:47:22.272991+00:00 | Gemini (gemini-3.1-flash-lite) | worker_triage | 1 |
+| 2026-12-01T12:47:22.282402+00:00 | Gemini | probe_v3_A05 | 1 |
