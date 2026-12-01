@@ -12,8 +12,8 @@ WORKDIR /app
 RUN useradd -m -u 1000 appuser
 
 # Install Python requirements
-COPY requirements/base.txt requirements/arena_api.txt requirements/
-RUN pip install --no-cache-dir -r requirements/base.txt -r requirements/arena_api.txt
+COPY requirements/base.txt requirements/arena_api.txt requirements/agents.txt requirements/
+RUN pip install --no-cache-dir -r requirements/base.txt -r requirements/arena_api.txt -r requirements/agents.txt
 
 # Copy application code
 COPY . /app
