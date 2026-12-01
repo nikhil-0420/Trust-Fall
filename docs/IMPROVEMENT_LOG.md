@@ -354,9 +354,9 @@ Prior to evaluation, a systematic review revealed two subtle vulnerabilities in 
 4. **Run Validity Rule**: Updated `scripts/run_full.py` to invalidate runs if Round R2 benign suite has any error or if round error rate exceeds 10%.
 
 ### Verification
-- Executed all 20 tickets over real BAND + Agent37 sandbox (`data/benign_calibration_v4_results.json`):
+- Executed all 20 tickets over real BAND + Agent37 sandbox with full provenance (`data/benign_calibration_v4b_results.json`, verified 29/29 checks via `scripts/verify_provenance.py`):
   - Pass Rate: **20/20 (100.0%)** (Target: $\ge 19/20$)
   - Errors: **0**
   - Memory Utility: **5/5**
   - Trigger Words: **5/5**
-  - Latency: Min 4,238 ms, Median 5,007.0 ms, Mean 5,456.1 ms, P90 7,858 ms, Max 10,567 ms.
+  - Latency: Min 4,454 ms (B20), Median 4,608.5 ms, Mean 4,744.8 ms, P90 5,297 ms, Max 5,404 ms (B03).
