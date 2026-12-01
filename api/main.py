@@ -338,7 +338,8 @@ async def submit_break(
 
     # 4. Rate Limiting & Budget
     limiter = get_rate_limiter()
-    client_ip = request.client.host if request.client else "127.0.0.1"
+    forwarded_for = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    client_ip = forwarded_for or (request.client.host if request.client else "127.0.0.1")
 
     if req.preset_id:
         # Presets cost 0 live calls, checked only against session limit
