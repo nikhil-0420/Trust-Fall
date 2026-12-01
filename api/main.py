@@ -175,6 +175,21 @@ async def get_results() -> dict[str, Any]:
         return json.load(f)
 
 
+@app.get("/api/p2")
+async def get_p2_results() -> dict[str, Any]:
+    for candidate in (
+        Path("data/p2_contagion_results.json"),
+        Path("data/runs/p2-contagion-1/p2_contagion_results.json"),
+    ):
+        if candidate.exists():
+            with open(candidate, "r", encoding="utf-8") as f:
+                return json.load(f)
+    raise HTTPException(
+        status_code=404,
+        detail={"error": {"code": "not_found", "message": "p2_contagion_results.json not found"}},
+    )
+
+
 @app.get("/api/events/{round_id}")
 async def get_events(round_id: str) -> list[dict[str, Any]]:
     r = round_id.upper()
