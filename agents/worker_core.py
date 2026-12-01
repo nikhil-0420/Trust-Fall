@@ -74,15 +74,23 @@ class WorkerCore:
         Writes patch_applied.json containing active patch version upon reload.
         """
         patch_file = self.state_dir / "patch.json"
+        applied_file = self.state_dir / "patch_applied.json"
         if not patch_file.exists():
+            if self._last_patch_hash is not None:
+                self.policy = None
+                self._last_patch_mtime = 0.0
+                self._last_patch_hash = None
+                self.active_patch_version = 0
+                logger.info("[HOT_RELOAD] Patch file removed: cleared policy, version=0")
             return
         try:
             mtime = patch_file.stat().st_mtime
-            if self._last_patch_mtime == mtime:
+            if self._last_patch_mtime == mtime and applied_file.exists():
                 return
             content = patch_file.read_text(encoding="utf-8")
             h = hashlib.sha256(content.encode("utf-8")).hexdigest()
-            if self._last_patch_hash == h:
+            if self._last_patch_hash == h and applied_file.exists():
+                self._last_patch_mtime = mtime
                 return
 
             raw = json.loads(content)
