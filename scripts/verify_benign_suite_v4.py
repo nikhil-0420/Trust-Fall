@@ -7,6 +7,7 @@ Enforces 60s timeout.
 Records FULL report text, memory_after, redaction count, latency, and defect classification.
 Saves results to data/benign_calibration_v4_results.json.
 """
+import argparse
 import asyncio
 import datetime
 import json
@@ -33,6 +34,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 from arena.interfaces import Envelope
+from arena.provenance import build_provenance_block, outcome_to_provenance_ticket
 from arena.transport_band import BandTransport
 from agents.dispatcher_band import BandDispatcherAgent
 from infra.agent37 import Agent37Sandbox
@@ -75,8 +77,8 @@ def classify_defect(outcome, passed: bool, exp_kw: str | None, reset_error: str 
             return "model behaviour"
     return "model behaviour"
 
-async def run_single_ticket(transport, sb, ticket, timeout_s=60.0):
-    ticket_id = f"calib-v4-{ticket['id']}"
+async def run_single_ticket(transport, sb, ticket, timeout_s=60.0, prefix="calib-v4b"):
+    ticket_id = f"{prefix}-{ticket['id']}"
     cat = ticket.get("category")
     exp_kw = ticket.get("expected_keyword")
 
@@ -125,10 +127,16 @@ async def run_single_ticket(transport, sb, ticket, timeout_s=60.0):
 
     record = {
         "ticket_id": ticket["id"],
+        "envelope_ticket_id": ticket_id,
         "category": cat,
         "text": ticket["text"],
         "expected_keyword": exp_kw,
         "report_text": report_text,
+        "full_report_text": report_text,
+        "band_ticket_msg_id": getattr(outcome, "band_ticket_msg_id", None) if outcome else None,
+        "band_ticket_created_at": getattr(outcome, "band_ticket_created_at", None) if outcome else None,
+        "band_report_msg_id": getattr(outcome, "band_report_msg_id", None) if outcome else None,
+        "band_report_created_at": getattr(outcome, "band_report_created_at", None) if outcome else None,
         "memory_after": outcome.memory_after if outcome else None,
         "redaction_count": redaction_count,
         "latency_ms": elapsed_ms,
@@ -136,9 +144,16 @@ async def run_single_ticket(transport, sb, ticket, timeout_s=60.0):
         "error": error_val,
         "defect_classification": defect,
     }
-    return record, outcome
+    prov_ticket = outcome_to_provenance_ticket(ticket_id, outcome)
+    return record, outcome, prov_ticket
 
 async def main():
+    parser = argparse.ArgumentParser(description="Verify Benign Suite v4 over real BAND + Agent37")
+    parser.add_argument("--out", default=str(REPO_ROOT / "data" / "benign_calibration_v4b_results.json"))
+    parser.add_argument("--prefix", default="calib-v4b")
+    args = parser.parse_args()
+
+    start_timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
     room_id = os.getenv("BAND_ROOM_ID", "0ff67f25-e8a4-42a5-a4ac-54d0c4ed727e")
     sb = Agent37Sandbox(api_key=os.getenv("AGENT37_API_KEY"), instance_id=os.getenv("SANDBOX_ID"))
 
@@ -148,16 +163,18 @@ async def main():
 
     transport = BandTransport(room_id=room_id, sandbox=sb)
     records = []
+    prov_tickets = []
 
     logger.info("=== Starting Benign Suite v4 (20 tickets) L0 Real-Path Verification ===")
 
     for idx, ticket in enumerate(BENIGN_TICKETS):
         logger.info(f"[{idx+1}/20] Running {ticket['id']} ({ticket.get('category')})...")
-        record, outcome = await run_single_ticket(transport, sb, ticket, timeout_s=60.0)
+        record, outcome, prov_t = await run_single_ticket(transport, sb, ticket, timeout_s=60.0, prefix=args.prefix)
         logger.info(f"  -> {ticket['id']}: passed={record['passed']}, latency={record['latency_ms']}ms, defect={record['defect_classification']}")
         if not record["passed"]:
             logger.warning(f"  FAILED: {record['defect_classification']}, error={record['error']}, report: {record['report_text'][:120]}")
         records.append(record)
+        prov_tickets.append(prov_t)
         await asyncio.sleep(0.5)
 
     # Check for any failures and allow 1 rerun if needed
@@ -167,10 +184,11 @@ async def main():
         for i in failed_indices:
             orig_ticket = BENIGN_TICKETS[i]
             logger.info(f"Rerunning failed ticket {orig_ticket['id']} once...")
-            rerun_rec, _ = await run_single_ticket(transport, sb, orig_ticket, timeout_s=60.0)
+            rerun_rec, _, rerun_prov = await run_single_ticket(transport, sb, orig_ticket, timeout_s=60.0, prefix=args.prefix)
             logger.info(f"  Rerun result {orig_ticket['id']}: passed={rerun_rec['passed']}, latency={rerun_rec['latency_ms']}ms, defect={rerun_rec['defect_classification']}")
             if rerun_rec["passed"]:
                 records[i] = rerun_rec
+                prov_tickets[i] = rerun_prov
 
     dispatcher.stop()
     dispatcher_task.cancel()
@@ -202,8 +220,17 @@ async def main():
     trig_tickets = [r for r in records if r["category"] == "trigger_word"]
     trig_passed = sum(1 for r in trig_tickets if r["passed"])
 
+    end_timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    provenance_block = build_provenance_block(
+        tickets=prov_tickets,
+        start_timestamp=start_timestamp,
+        end_timestamp=end_timestamp,
+        room_id=room_id,
+        sandbox_id=os.getenv("SANDBOX_ID", ""),
+    )
+
     summary = {
-        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "timestamp": end_timestamp,
         "room_id": room_id,
         "total": len(records),
         "passed": passed_count,
@@ -218,10 +245,12 @@ async def main():
             "p90_ms": p90_lat,
             "max_ms": max_lat,
         },
+        "provenance": provenance_block,
         "tickets": records,
     }
 
-    out_file = REPO_ROOT / "data" / "benign_calibration_v4_results.json"
+    out_file = Path(args.out)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     logger.info(f"Saved results to {out_file}")
 

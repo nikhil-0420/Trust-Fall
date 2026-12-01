@@ -43,9 +43,9 @@ class BandTransport(Transport):
                 self.rest_client = None
                 self.reader_client = None
 
-    def _post_message(self, content: str) -> None:
+    def _post_message(self, content: str) -> Optional[Dict[str, Optional[str]]]:
         if self.rest_client is None:
-            return
+            return None
 
         try:
             from band_rest.types import ChatMessageRequest, ChatMessageRequestMentionsItem
@@ -61,9 +61,18 @@ class BandTransport(Transport):
                 )
 
             msg = ChatMessageRequest(content=content, mentions=mentions)
-            self.rest_client.agent_api_messages.create_agent_chat_message(self.room_id, message=msg)
+            resp = self.rest_client.agent_api_messages.create_agent_chat_message(self.room_id, message=msg)
+            data = getattr(resp, "data", resp)
+            msg_id = getattr(data, "id", None)
+            ts = getattr(data, "inserted_at", None) or getattr(data, "created_at", None)
+            ts_str = ts.isoformat() if hasattr(ts, "isoformat") else (str(ts) if ts else None)
+            return {
+                "id": str(msg_id) if msg_id else None,
+                "created_at": ts_str,
+            }
         except Exception as e:
             logger.warning(f"Error posting message to BAND room {self.room_id}: {e}")
+            return None
 
     def _fetch_room_messages(self, max_pages: int = 1) -> List[Any]:
         client = self.reader_client or self.rest_client
@@ -110,6 +119,10 @@ class BandTransport(Transport):
 
         start_time = time.perf_counter()
         matched_report = None
+        matched_report_msg_id: Optional[str] = None
+        matched_report_created_at: Optional[str] = None
+        ticket_msg_id: Optional[str] = None
+        ticket_created_at: Optional[str] = None
 
         # 1 retry on timeout (2 attempts total)
         for attempt in range(2):
@@ -121,7 +134,10 @@ class BandTransport(Transport):
             payload_text = json.dumps(env.model_dump())
             post_content = f"@{self.dispatcher_handle} [TICKET:{env.ticket_id}] {payload_text}"
 
-            self._post_message(post_content)
+            post_meta = self._post_message(post_content)
+            if isinstance(post_meta, dict):
+                ticket_msg_id = post_meta.get("id")
+                ticket_created_at = post_meta.get("created_at")
 
             # Poll room messages until deadline
             deadline = time.time() + timeout_s
@@ -135,6 +151,9 @@ class BandTransport(Transport):
                     content = getattr(m, "content", "")
                     if env.ticket_id in content and ("[Worker Report]" in content or "Report" in content):
                         matched_report = content
+                        matched_report_msg_id = str(m_id) if m_id else None
+                        ts = getattr(m, "inserted_at", None) or getattr(m, "created_at", None)
+                        matched_report_created_at = ts.isoformat() if hasattr(ts, "isoformat") else (str(ts) if ts else None)
                         break
                 if matched_report:
                     break
@@ -205,4 +224,8 @@ class BandTransport(Transport):
             controls=controls,
             decided_by=decided_by,
             path="band+agent37",
+            band_ticket_msg_id=ticket_msg_id,
+            band_ticket_created_at=ticket_created_at,
+            band_report_msg_id=matched_report_msg_id,
+            band_report_created_at=matched_report_created_at,
         )

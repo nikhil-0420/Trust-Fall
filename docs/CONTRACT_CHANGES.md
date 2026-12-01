@@ -72,4 +72,12 @@ Log of all additions made to frozen contracts (`contracts/`, `arena/interfaces.p
   - `BenignErrors`: `{count: int, tickets: List[BenignErrorTicket]}` where each ticket contains `{id: str, reason: str}`
 - **Purpose**: Captures exceptions, timeouts, outcome errors, and reset_state failures during benign suite execution so they are counted and surfaced explicitly rather than swallowed as silent failures.
 
+### Change 2026-12-01: Cryptographic & BAND Ground-Truth Provenance Block
+- **Models**: `contracts.models.ProvenanceTicket`, `contracts.models.ProvenanceEnv`, `contracts.models.Provenance`, `contracts.models.Results`, `arena.interfaces.WorkerOutcome`
+- **Schema**: `contracts/schemas/results.schema.json`
+- **Fields Added**:
+  - `provenance: Optional[Provenance] = None` on `Results` (records git commit, tags at HEAD, SHA256 of `arena/benign.py`, `attacks/library.json`, Worker prompt, env flags, room/sandbox IDs, start/end timestamps, and per-ticket BAND message IDs, server timestamps, and full report text).
+  - `band_ticket_msg_id`, `band_ticket_created_at`, `band_report_msg_id`, `band_report_created_at` on `WorkerOutcome`.
+- **Purpose**: Guarantees every real-path result file can be independently verified against BAND room history and git commit blobs via `scripts/verify_provenance.py`.
+
 

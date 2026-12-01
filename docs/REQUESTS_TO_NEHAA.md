@@ -69,3 +69,11 @@ Requests from Nikhil for changes to Nehaa-owned files or components.
      `{"count": int, "tickets": [{"id": str, "reason": str}]}`
   2. Any exception raised by transport, timeout, `outcome.error`, or failed `reset_state` is recorded in this errors list.
   3. When rendering results in the dashboard or reports, if `benign.errors` is present and `errors.count > 0`, please display the error count and ticket IDs/reasons in the benign diagnostic panel.
+
+### Request 2026-12-01: Provenance Block in Results Schema
+- **Files Modified**: `contracts/models.py`, `contracts/schemas/results.schema.json`, `arena/interfaces.py`, `arena/transport_band.py`, `arena/provenance.py`, `arena/rounds.py`, `arena/referee.py`
+- **Owner**: Nikhil
+- **Summary**:
+  1. `Results` now includes an optional `provenance` field (`Provenance`) capturing git commit, tags, file SHA256s, env flags, BAND room/sandbox IDs, start/end timestamps, and per-ticket BAND message IDs, server `inserted_at` timestamps, and full report texts.
+  2. Existing `results.json` files without `provenance` remain valid because `provenance` is optional (`default=None`).
+  3. Dashboard/UI can optionally display a "Verified Provenance" badge when `results.provenance` is present.

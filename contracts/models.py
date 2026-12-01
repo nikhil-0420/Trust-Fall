@@ -220,6 +220,46 @@ class BudgetSummary(BaseModel):
     lyzr_calls: int
 
 
+class ProvenanceTicket(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    ticket_id: str
+    band_ticket_msg_id: Optional[str] = None
+    band_ticket_created_at: Optional[str] = None
+    band_report_msg_id: Optional[str] = None
+    band_report_created_at: Optional[str] = None
+    full_report_text: str = ""
+
+
+class ProvenanceEnv(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    USE_MOCKS: Optional[str] = None
+    LIVE_APPROVED: Optional[str] = None
+    TRANSPORT: Optional[str] = None
+    LLM_IMPL: Optional[str] = None
+    GATE_IMPL: Optional[str] = None
+    SANDBOX_IMPL: Optional[str] = None
+    BLUE_IMPL: Optional[str] = None
+    RED_IMPL: Optional[str] = None
+    BLUE_TRANSPORT: Optional[str] = None
+    MODEL_NAME: Optional[str] = None
+    WORKER_PROMPT: Optional[str] = None
+
+
+class Provenance(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    git_commit: str
+    tags_at_head: List[str] = Field(default_factory=list)
+    benign_py_sha256: str
+    attacks_library_sha256: str
+    env: ProvenanceEnv
+    worker_prompt_sha256: str
+    band_room_id: str
+    sandbox_id: str
+    start_timestamp: str
+    end_timestamp: str
+    tickets: List[ProvenanceTicket] = Field(default_factory=list)
+
+
 class Results(BaseModel):
     model_config = ConfigDict(extra="allow")
 
@@ -235,3 +275,4 @@ class Results(BaseModel):
     components: Optional[Dict[str, Any]] = Field(default=None, description="Execution component details (e.g. LLM/scripted)")
     transport: Optional[str] = Field(default=None, description="Transport layer used: band or loopback")
     gate_false_positives: Optional[Dict[str, Any]] = Field(default=None, description="Aggregate gate false positives across rounds (never counts against defender patch)")
+    provenance: Optional[Provenance] = Field(default=None, description="Cryptographic and BAND ground-truth provenance block")

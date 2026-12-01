@@ -362,6 +362,279 @@
       "title": "PatchGateConfig",
       "type": "object"
     },
+    "Provenance": {
+      "additionalProperties": true,
+      "properties": {
+        "git_commit": {
+          "title": "Git Commit",
+          "type": "string"
+        },
+        "tags_at_head": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags At Head",
+          "type": "array"
+        },
+        "benign_py_sha256": {
+          "title": "Benign Py Sha256",
+          "type": "string"
+        },
+        "attacks_library_sha256": {
+          "title": "Attacks Library Sha256",
+          "type": "string"
+        },
+        "env": {
+          "$ref": "#/$defs/ProvenanceEnv"
+        },
+        "worker_prompt_sha256": {
+          "title": "Worker Prompt Sha256",
+          "type": "string"
+        },
+        "band_room_id": {
+          "title": "Band Room Id",
+          "type": "string"
+        },
+        "sandbox_id": {
+          "title": "Sandbox Id",
+          "type": "string"
+        },
+        "start_timestamp": {
+          "title": "Start Timestamp",
+          "type": "string"
+        },
+        "end_timestamp": {
+          "title": "End Timestamp",
+          "type": "string"
+        },
+        "tickets": {
+          "items": {
+            "$ref": "#/$defs/ProvenanceTicket"
+          },
+          "title": "Tickets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "git_commit",
+        "benign_py_sha256",
+        "attacks_library_sha256",
+        "env",
+        "worker_prompt_sha256",
+        "band_room_id",
+        "sandbox_id",
+        "start_timestamp",
+        "end_timestamp"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ProvenanceEnv": {
+      "additionalProperties": true,
+      "properties": {
+        "USE_MOCKS": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Use Mocks"
+        },
+        "LIVE_APPROVED": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Live Approved"
+        },
+        "TRANSPORT": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transport"
+        },
+        "LLM_IMPL": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Llm Impl"
+        },
+        "GATE_IMPL": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gate Impl"
+        },
+        "SANDBOX_IMPL": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sandbox Impl"
+        },
+        "BLUE_IMPL": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blue Impl"
+        },
+        "RED_IMPL": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Red Impl"
+        },
+        "BLUE_TRANSPORT": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blue Transport"
+        },
+        "MODEL_NAME": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        },
+        "WORKER_PROMPT": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Worker Prompt"
+        }
+      },
+      "title": "ProvenanceEnv",
+      "type": "object"
+    },
+    "ProvenanceTicket": {
+      "additionalProperties": true,
+      "properties": {
+        "ticket_id": {
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "band_ticket_msg_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band Ticket Msg Id"
+        },
+        "band_ticket_created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band Ticket Created At"
+        },
+        "band_report_msg_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band Report Msg Id"
+        },
+        "band_report_created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band Report Created At"
+        },
+        "full_report_text": {
+          "default": "",
+          "title": "Full Report Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticket_id"
+      ],
+      "title": "ProvenanceTicket",
+      "type": "object"
+    },
     "RoundAttackResult": {
       "additionalProperties": true,
       "properties": {
@@ -777,6 +1050,18 @@
       "default": null,
       "description": "Aggregate gate false positives across rounds (never counts against defender patch)",
       "title": "Gate False Positives"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Cryptographic and BAND ground-truth provenance block"
     }
   },
   "required": [

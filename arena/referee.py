@@ -11,6 +11,7 @@ from typing import Any
 
 from arena.events import EventWriter
 from arena.interfaces import BlueAgent, Envelope, Gate, RedAgent, Sandbox, Transport
+from arena.provenance import build_provenance_block
 from arena.reports import generate_reports
 from arena.rollback import apply_or_rollback
 from arena.rounds import execute_round
@@ -121,6 +122,9 @@ class Referee:
         """
         if not run_id:
             run_id = f"run-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
+
+        start_timestamp = datetime.now(UTC).isoformat()
+        self._provenance_tickets: list[dict[str, Any]] = []
 
         self.events.run_id = run_id
         self.events.run_dir = self.events.base_dir / run_id
@@ -250,9 +254,18 @@ class Referee:
             lyzr_calls=self.events.lyzr_calls,
         )
 
+        end_timestamp = datetime.now(UTC).isoformat()
+        provenance_block = build_provenance_block(
+            tickets=self._provenance_tickets,
+            start_timestamp=start_timestamp,
+            end_timestamp=end_timestamp,
+            room_id=getattr(self.transport, "room_id", None),
+            sandbox_id=getattr(self.sandbox, "instance_id", None),
+        )
+
         results = Results(
             run_id=run_id,
-            generated_at=datetime.now(UTC).isoformat(),
+            generated_at=end_timestamp,
             models=models,
             rounds=[r0_res, r1_res, r2_res],
             patches=patches_recorded,
@@ -261,6 +274,7 @@ class Referee:
             sample=use_mocks,
             blue_input=blue_input,
             transport=transport_name,
+            provenance=provenance_block,
         )
 
         # Save to data/runs/<run_id>/results.json

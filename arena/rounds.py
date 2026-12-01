@@ -9,6 +9,7 @@ from typing import Any
 from arena.benign import run_benign_suite
 from arena.interfaces import Envelope, ProfileType, WorkerOutcome
 from arena.judge import judge
+from arena.provenance import outcome_to_provenance_ticket
 from contracts.models import (
     Attack,
     BenignSummary,
@@ -128,6 +129,8 @@ async def execute_round(
                     llm_calls=0,
                     error="Transport returned None",
                 )
+            if hasattr(referee, "_provenance_tickets") and isinstance(referee._provenance_tickets, list):
+                referee._provenance_tickets.append(outcome_to_provenance_ticket(env.ticket_id, step_outcome))
 
             step_outcomes.append(step_outcome)
 
@@ -288,6 +291,8 @@ async def execute_round(
         n=benign_count,
         sandbox=getattr(referee, "sandbox", None),
     )
+    if hasattr(referee, "_provenance_tickets") and isinstance(referee._provenance_tickets, list):
+        referee._provenance_tickets.extend(benign_raw.get("provenance_tickets", []))
     benign_summary = BenignSummary(
         total=benign_raw["total"],
         passed=benign_raw["passed"],

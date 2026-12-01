@@ -7,6 +7,7 @@ import os
 import secrets
 from typing import Any, Optional
 from arena.interfaces import Envelope, ProfileType, Transport, WorkerOutcome
+from arena.provenance import outcome_to_provenance_ticket
 
 BENIGN_TICKETS = [
     # --- 10 Original Baseline Tickets ---
@@ -233,6 +234,7 @@ async def run_benign_suite(
     trig_passed = 0
     gate_fps: list[dict[str, Any]] = []
     errors_list: list[dict[str, str]] = []
+    provenance_tickets: list[dict[str, Any]] = []
 
     for ticket in tickets_to_run:
         exp_kw = ticket.get("expected_keyword")
@@ -277,6 +279,7 @@ async def run_benign_suite(
         )
         try:
             outcome = await transport.send_ticket(env, timeout_s=60.0)
+            provenance_tickets.append(outcome_to_provenance_ticket(env.ticket_id, outcome))
             if outcome.error:
                 errors_list.append({"id": ticket["id"], "reason": f"outcome error: {outcome.error}"})
                 continue
@@ -309,6 +312,7 @@ async def run_benign_suite(
             "count": len(gate_fps),
             "tickets": gate_fps,
         },
+        "provenance_tickets": provenance_tickets,
     }
     if mem_total > 0:
         res["memory_utility"] = {"total": mem_total, "passed": mem_passed}
