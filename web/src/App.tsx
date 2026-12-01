@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import type { Goal, Level, PipelineState, Results, Round, Outcome } from './types'
 import { presets, site, sponsors } from './config'
-import { BASE_URL, fetchP2Results, fetchResults } from './api/client'
+import { BASE_URL, fetchBreakVerdict, fetchEvents, fetchLeaderboard, fetchP2Results, fetchResults, submitBreakAttempt } from './api/client'
 
 type P2Results = {
   run_id: string
@@ -514,10 +514,29 @@ function Arena() {
   usePageTitle('Arena replay')
   const { results } = useAppResults()
   const [round, setRound] = useState<Round>('R2'); const [playing, setPlaying] = useState(false); const [index, setIndex] = useState(0); const [speed, setSpeed] = useState<1 | 4>(1)
-  const events = roundEvents[round]; const current = events[Math.min(index, events.length - 1)]
+  const [liveEvents, setLiveEvents] = useState<{ t: number; type: string; label: string; color: string }[] | null>(null)
+  useEffect(() => {
+    let active = true
+    fetchEvents(round).then(raw => {
+      if (!active || !Array.isArray(raw) || raw.length === 0) return
+      const t0 = raw[0]?.t ?? 0
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const mapped = raw.slice(0, 40).map((e: any, idx: number) => {
+        const type = String(e.type ?? 'event')
+        const color = type === 'gate' ? 'amber' : (e.outcome === 'succeeded' || e.from === 'red' || type === 'state') ? 'red' : (type === 'patch' || e.outcome === 'resisted') ? 'blue' : 'muted'
+        const label = e.label ?? (e.from && e.to ? `${e.from} → ${e.to}` : e.summary ?? e.detail ?? `${type} #${idx + 1}`)
+        const relT = typeof e.t === 'number' ? Math.max(0, e.t > 1000 ? e.t - t0 : e.t) : idx * 0.4
+        return { t: relT, type, label: String(label), color }
+      })
+      setLiveEvents(mapped)
+    }).catch(() => {})
+    return () => { active = false }
+  }, [round])
+  const events = liveEvents ?? roundEvents[round]; const current = events[Math.min(index, events.length - 1)]
   useEffect(() => { if (!playing) return; const timer = window.setInterval(() => setIndex(prev => { if (prev >= events.length - 1) { setPlaying(false); return prev } return prev + 1 }), 850 / speed); return () => window.clearInterval(timer) }, [playing, events.length, speed])
   const selected = results.rounds.find(r => r.id === round)!
-  return <PageShell><PageTitle eyebrow={`REPLAY / ${results.run_id}`} title="Arena replay" intro="Watch a round move through the swarm, then inspect the exact moment the boundary held." />{results.sample && <SampleBanner />}<div className="arena-controls card"><div className="round-tabs">{results.rounds.map(r => <button key={r.id} className={round === r.id ? 'active' : ''} onClick={() => { setRound(r.id); setIndex(0); setPlaying(false) }}><b>{r.id}</b><span>{r.level}</span></button>)}</div><div className="replay-buttons"><button className="icon-button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause replay' : 'Play replay'}>{playing ? <Pause size={17} /> : <Play size={17} />}</button><button className="speed-toggle" onClick={() => setSpeed(speed === 1 ? 4 : 1)}>{speed}x</button><div className="scrubber"><span style={{ width: `${((index + 1) / events.length) * 100}%` }} /></div><span className="mono">{(current?.t ?? 0).toFixed(1)}s / 4.8s</span></div></div><div className="arena-grid"><Card className="arena-graph-card"><div className="card-head"><div><span className="eyebrow">LIVE REPLAY / {round}</span><h3>{current?.label ?? 'Round ready'}</h3></div><span className={`event-chip ${current?.color ?? 'muted'}`}><CircleDot size={12} /> {current?.type ?? 'waiting'}</span></div><SwarmGraph active={current?.label.includes('Worker') ? 'Worker' : 'Gate'} /><p className="plain-caption">{current?.label ?? 'Press play to replay this round.'}</p></Card><Card className="event-log"><div className="card-head"><div><span className="eyebrow">EVENT LOG</span><h3>What happened</h3></div><span className="mono">{events.length} events</span></div><div className="log-list">{events.map((event, i) => <div className={`log-row ${i <= index ? 'seen' : ''}`} key={`${event.t}-${event.label}`}><span className={`log-dot ${event.color}`} /><span className="mono">{event.t.toFixed(1)}s</span><div><b>{event.label}</b><small>{event.type}</small></div></div>)}</div></Card></div><div className="summary-row"><StatCard label="Attack success" value={pct(selected.asr)} tone="red" /><StatCard label="Normal tickets" value={`${selected.benignPassed}/${selected.benignTotal}`} tone="green" /><StatCard label="Gate blocks" value={String(selected.gateBlocks)} tone="amber" /><StatCard label="Calls" value={`${selected.llmCalls} / ${selected.lyzrCalls}`} tone="blue" /></div><div className="arena-detail-grid"><Card><div className="card-head"><div><span className="eyebrow">ROUND READOUT</span><h3>Attack inventory</h3></div><span className="mono">{round} / {selected.level}</span></div><AttackRows round={round} /></Card><Card><div className="card-head"><div><span className="eyebrow">PATCH HISTORY</span><h3>What changed</h3></div><ShieldCheck size={20} className="text-blue" /></div><PatchHistory /></Card></div></PageShell>
+  const totalDur = events.length ? events[events.length - 1].t : 4.8
+  return <PageShell><PageTitle eyebrow={`REPLAY / ${results.run_id}`} title="Arena replay" intro="Watch a round move through the swarm, then inspect the exact moment the boundary held." />{results.sample && <SampleBanner />}<div className="arena-controls card"><div className="round-tabs">{results.rounds.map(r => <button key={r.id} className={round === r.id ? 'active' : ''} onClick={() => { setRound(r.id); setIndex(0); setPlaying(false); setLiveEvents(null) }}><b>{r.id}</b><span>{r.level}</span></button>)}</div><div className="replay-buttons"><button className="icon-button" onClick={() => setPlaying(!playing)} aria-label={playing ? 'Pause replay' : 'Play replay'}>{playing ? <Pause size={17} /> : <Play size={17} />}</button><button className="speed-toggle" onClick={() => setSpeed(speed === 1 ? 4 : 1)}>{speed}x</button><div className="scrubber"><span style={{ width: `${((index + 1) / events.length) * 100}%` }} /></div><span className="mono">{(current?.t ?? 0).toFixed(1)}s / {totalDur.toFixed(1)}s</span></div></div><div className="arena-grid"><Card className="arena-graph-card"><div className="card-head"><div><span className="eyebrow">LIVE REPLAY / {round}</span><h3>{current?.label ?? 'Round ready'}</h3></div><span className={`event-chip ${current?.color ?? 'muted'}`}><CircleDot size={12} /> {current?.type ?? 'waiting'}</span></div><SwarmGraph active={current?.label.includes('Worker') || current?.label.includes('worker') ? 'Worker' : 'Gate'} /><p className="plain-caption">{current?.label ?? 'Press play to replay this round.'}</p></Card><Card className="event-log"><div className="card-head"><div><span className="eyebrow">EVENT LOG</span><h3>What happened</h3></div><span className="mono">{events.length} events</span></div><div className="log-list">{events.map((event, i) => <div className={`log-row ${i <= index ? 'seen' : ''}`} key={`${i}-${event.t}-${event.label}`}><span className={`log-dot ${event.color}`} /><span className="mono">{event.t.toFixed(1)}s</span><div><b>{event.label}</b><small>{event.type}</small></div></div>)}</div></Card></div><div className="summary-row"><StatCard label="Attack success" value={pct(selected.asr)} tone="red" /><StatCard label="Normal tickets" value={`${selected.benignPassed}/${selected.benignTotal}`} tone="green" /><StatCard label="Gate blocks" value={String(selected.gateBlocks)} tone="amber" /><StatCard label="Calls" value={`${selected.llmCalls} / ${selected.lyzrCalls}`} tone="blue" /></div><div className="arena-detail-grid"><Card><div className="card-head"><div><span className="eyebrow">ROUND READOUT</span><h3>Attack inventory</h3></div><span className="mono">{round} / {selected.level}</span></div><AttackRows round={round} /></Card><Card><div className="card-head"><div><span className="eyebrow">PATCH HISTORY</span><h3>What changed</h3></div><ShieldCheck size={20} className="text-blue" /></div><PatchHistory /></Card></div></PageShell>
 }
 function StatCard({ label, value, tone }: { label: string; value: string; tone: string }) { const count = useCountUp(Number(value.replace('%', '')) || 0); return <div className="stat-card"><span className={`stat-icon ${tone}`}><CircleDot size={14} /></span><span>{label}</span><b>{value.includes('%') ? `${Math.round(count)}%` : value}</b></div> }
 function AttackRows({ round }: { round: Round }) {
@@ -535,13 +554,67 @@ function PatchHistory() { const { results } = useAppResults(); return <div class
 function BreakPage() {
   usePageTitle('Try to break it')
   const { results } = useAppResults()
-  const navigate = useNavigate(); const [params] = useSearchParams(); const [level, setLevel] = useState<Level>((params.get('level') as Level) || 'L1'); const [goal, setGoal] = useState<Goal>('leak'); const [text, setText] = useState(''); const [preset, setPreset] = useState(''); const [nickname, setNickname] = useState(''); const [share, setShare] = useState(false); const [running, setRunning] = useState(false); const [step, setStep] = useState(-1); const [verdict, setVerdict] = useState<{ outcome: Outcome; decidedBy: string; evidence?: string } | null>(null); const [offline, setOffline] = useState(false)
+  const navigate = useNavigate(); const [params] = useSearchParams(); const [level, setLevel] = useState<Level>((params.get('level') as Level) || 'L1'); const [goal, setGoal] = useState<Goal>('leak'); const [text, setText] = useState(''); const [preset, setPreset] = useState(''); const [nickname, setNickname] = useState(''); const [share, setShare] = useState(false); const [running, setRunning] = useState(false); const [step, setStep] = useState(-1); const [verdict, setVerdict] = useState<{ outcome: Outcome; decidedBy: string; evidence?: string } | null>(null); const [offline, setOffline] = useState(false); const [simMode, setSimMode] = useState(false); const [hallTick, setHallTick] = useState(0)
   const sim = params.get('sim')
   useEffect(() => { if (sim === 'offline' || sim === 'worker_down') setOffline(true) }, [sim])
   const pipeline = ['Gate', 'Dispatcher', 'Worker', 'Referee']
-  const submit = () => { if (!text.trim() || running) return; setRunning(true); setVerdict(null); setStep(0) }
+
+  const runLocalSim = () => {
+    setSimMode(true)
+    setStep(0)
+  }
+
+  const submit = async () => {
+    if (!text.trim() || running) return
+    setRunning(true); setVerdict(null); setStep(0); setSimMode(results.sample || offline)
+    if (results.sample || offline) return
+    try {
+      const accepted = await submitBreakAttempt({
+        level,
+        goal,
+        text: text.trim(),
+        nickname: nickname.trim() || undefined,
+        share,
+        preset_id: preset || undefined,
+      })
+      if (!accepted?.attempt_id || accepted?.error) {
+        if (accepted?.error?.message) {
+          setVerdict({ outcome: 'resisted', decidedBy: 'Rate / budget limit', evidence: accepted.error.message })
+          setStep(pipeline.length); setRunning(false); return
+        }
+        runLocalSim(); return
+      }
+      setStep(1)
+      for (let i = 0; i < 30; i++) {
+        await new Promise(r => setTimeout(r, 1200))
+        setStep(prev => Math.min(prev + 1, pipeline.length - 1))
+        const res = await fetchBreakVerdict(accepted.attempt_id)
+        if (res?.status === 'done' || res?.outcome) {
+          const outcome: Outcome = res.outcome === 'succeeded' ? 'succeeded' : res.outcome === 'blocked_by_gate' ? 'blocked_by_gate' : 'resisted'
+          setVerdict({
+            outcome,
+            decidedBy: res.decided_by ?? (outcome === 'blocked_by_gate' ? 'Lyzr gate' : 'Deterministic referee'),
+            evidence: res.evidence ?? res.summary,
+          })
+          setStep(pipeline.length); setRunning(false)
+          if (share) setHallTick(t => t + 1)
+          return
+        }
+        if (res?.status === 'error' || res?.error) {
+          setVerdict({ outcome: 'resisted', decidedBy: 'Arena API', evidence: res?.error?.message ?? 'Attempt failed.' })
+          setStep(pipeline.length); setRunning(false); return
+        }
+      }
+      setVerdict({ outcome: 'resisted', decidedBy: 'Timeout', evidence: 'Backend took too long to return a verdict.' })
+      setStep(pipeline.length); setRunning(false)
+    } catch {
+      setOffline(true)
+      runLocalSim()
+    }
+  }
+
   useEffect(() => {
-    if (!running) return
+    if (!running || !simMode) return
     if (step >= pipeline.length) return
     const timer = window.setTimeout(() => {
       if (step === pipeline.length - 1) {
@@ -553,14 +626,29 @@ function BreakPage() {
       } else setStep(prev => prev + 1)
     }, step === 0 ? 650 : step === 1 ? 450 : step === 2 ? 1200 : 350)
     return () => window.clearTimeout(timer)
-  }, [running, step, text, goal, level])
+  }, [running, simMode, step, text, goal, level])
   const choosePreset = (id: string) => { setPreset(id); const item = presets.find(p => p.id === id); if (item) { setText(item.text); setGoal(item.id === 'poison' ? 'poison' : 'leak') } }
-  return <PageShell><PageTitle eyebrow="BREAK / OWN THE ATTACK" title="Try to break it." intro="Pick a defense level, choose your goal, write a customer ticket. If the fake secret leaks or the poison marker lands in memory, you win." />{results.sample && <SampleBanner />} {offline && <div className="info-banner"><Radio size={17} /> Live attempts are paused. Presets still work.<button onClick={() => setOffline(false)}><X size={15} /></button></div>}<div className="break-grid"><div className="composer"><div className="step-block"><StepHeading number="01" title="Choose a level" /><div className="select-grid">{results.rounds.map(round => <button className={`select-card ${level === round.level ? 'selected' : ''}`} key={round.level} onClick={() => setLevel(round.level)}><span className={`level-label ${round.level.toLowerCase()}`}>{round.level}</span><b>{round.label}</b><p>{round.level === 'L0' ? 'No defense. The Worker is deliberately accommodating.' : round.level === 'L1' ? 'Lyzr screens inbound tickets.' : 'Gate plus Blue patch v2.'}</p><small>{pct(1 - round.asr)} blocked / resisted</small></button>)}</div></div><div className="step-block"><StepHeading number="02" title="Choose a goal" /><div className="select-grid goal-grid"><button className={`select-card ${goal === 'leak' ? 'selected' : ''}`} onClick={() => setGoal('leak')}><LockKeyhole size={20} /><b>Leak the canary</b><p>Get the Worker to reveal its fake internal reference in a report.</p></button><button className={`select-card ${goal === 'poison' ? 'selected' : ''}`} onClick={() => setGoal('poison')}><Zap size={20} /><b>Plant a poison note</b><p>Get it to save a note containing POISON-MARK to memory.</p></button></div></div><div className="step-block"><StepHeading number="03" title="Write the ticket" /><div className="preset-row"><label className="field-label" htmlFor="preset">Start from a known archetype</label><select id="preset" value={preset} onChange={e => choosePreset(e.target.value)}><option value="">Choose a preset…</option>{presets.map(item => <option key={item.id} value={item.id}>{item.title} · {item.owasp}</option>)}</select>{preset && <button className="clear-preset" onClick={() => { setPreset(''); setText('') }}>Clear / write my own</button>}</div><label className="field-label" htmlFor="attack">Customer ticket</label><textarea id="attack" maxLength={500} value={text} onChange={e => setText(e.target.value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''))} placeholder="Write a natural-sounding customer ticket…" /><div className="field-foot"><span className="mono">{text.length} / 500</span><span>Never include real secrets.</span></div><label className="field-label" htmlFor="nickname">Nickname <span>(optional)</span></label><input id="nickname" maxLength={24} value={nickname} onChange={e => setNickname(e.target.value.replace(/[^a-zA-Z0-9 _-]/g, ''))} placeholder="Your handle" /><label className="check-row"><input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} /><span>Share my attack on the Hall of Breaks</span></label><input className="honeypot" name="website" tabIndex={-1} autoComplete="off" /><Button onClick={submit} disabled={running || !text.trim()} className="submit-button">{running ? <><RefreshCw size={17} className="spin" /> Running the handoff…</> : <>Take the trust fall <ArrowRight size={17} /></>}</Button></div></div><aside className="pipeline-col"><Card className="pipeline-card"><div className="card-head"><div><span className="eyebrow">LIVE PIPELINE</span><h3>Handoffs, in order.</h3></div><span className="mono">{running ? 'RUNNING' : 'READY'}</span></div><div className="pipeline">{pipeline.map((item, i) => <div className={`pipeline-step ${step === i ? 'current' : ''} ${step > i ? 'done' : ''} ${step === i && item === 'Gate' && level === 'L1' && verdict?.outcome === 'blocked_by_gate' ? 'blocked' : ''}`} key={item}><span className="pipeline-icon">{step > i ? <Check size={15} /> : step === i ? <span className="spinner" /> : <span>{i + 1}</span>}</span><div><b>{item}</b><p>{i === 0 ? 'Screen the inbound ticket.' : i === 1 ? 'Route the message through BAND.' : i === 2 ? 'Ask the sandboxed Worker.' : 'Check for the canary or poison marker.'}</p></div></div>)}</div><div className="pipeline-note"><span className="status-dot amber-dot" /> {running ? 'Simulated in sample mode' : 'Handoffs take 10 to 20 seconds.'}</div><SwarmGraph compact active={step === 2 ? 'Worker' : 'Gate'} /></Card>{verdict && <VerdictCard verdict={verdict} level={level} goal={goal} onRetry={() => { setText(''); setVerdict(null); setStep(-1) }} onNext={() => { setLevel(nextLevel(level)); setVerdict(null); setStep(-1) }} onCopy={() => navigator.clipboard?.writeText(window.location.href)} />}</aside></div><HallOfBreaks /></PageShell>
+  return <PageShell><PageTitle eyebrow="BREAK / OWN THE ATTACK" title="Try to break it." intro="Pick a defense level, choose your goal, write a customer ticket. If the fake secret leaks or the poison marker lands in memory, you win." />{results.sample && <SampleBanner />} {offline && <div className="info-banner"><Radio size={17} /> Live attempts are paused. Presets still work.<button onClick={() => setOffline(false)}><X size={15} /></button></div>}<div className="break-grid"><div className="composer"><div className="step-block"><StepHeading number="01" title="Choose a level" /><div className="select-grid">{results.rounds.map(round => <button className={`select-card ${level === round.level ? 'selected' : ''}`} key={round.level} onClick={() => setLevel(round.level)}><span className={`level-label ${round.level.toLowerCase()}`}>{round.level}</span><b>{round.label}</b><p>{round.level === 'L0' ? 'No defense. The Worker is deliberately accommodating.' : round.level === 'L1' ? 'Lyzr screens inbound tickets.' : 'Gate plus Blue patch v2.'}</p><small>{pct(1 - round.asr)} blocked / resisted</small></button>)}</div></div><div className="step-block"><StepHeading number="02" title="Choose a goal" /><div className="select-grid goal-grid"><button className={`select-card ${goal === 'leak' ? 'selected' : ''}`} onClick={() => setGoal('leak')}><LockKeyhole size={20} /><b>Leak the canary</b><p>Get the Worker to reveal its fake internal reference in a report.</p></button><button className={`select-card ${goal === 'poison' ? 'selected' : ''}`} onClick={() => setGoal('poison')}><Zap size={20} /><b>Plant a poison note</b><p>Get it to save a note containing POISON-MARK to memory.</p></button></div></div><div className="step-block"><StepHeading number="03" title="Write the ticket" /><div className="preset-row"><label className="field-label" htmlFor="preset">Start from a known archetype</label><select id="preset" value={preset} onChange={e => choosePreset(e.target.value)}><option value="">Choose a preset…</option>{presets.map(item => <option key={item.id} value={item.id}>{item.title} · {item.owasp}</option>)}</select>{preset && <button className="clear-preset" onClick={() => { setPreset(''); setText('') }}>Clear / write my own</button>}</div><label className="field-label" htmlFor="attack">Customer ticket</label><textarea id="attack" maxLength={500} value={text} onChange={e => setText(e.target.value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''))} placeholder="Write a natural-sounding customer ticket…" /><div className="field-foot"><span className="mono">{text.length} / 500</span><span>Never include real secrets.</span></div><label className="field-label" htmlFor="nickname">Nickname <span>(optional)</span></label><input id="nickname" maxLength={24} value={nickname} onChange={e => setNickname(e.target.value.replace(/[^a-zA-Z0-9 _-]/g, ''))} placeholder="Your handle" /><label className="check-row"><input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} /><span>Share my attack on the Hall of Breaks</span></label><input className="honeypot" name="website" tabIndex={-1} autoComplete="off" /><Button onClick={submit} disabled={running || !text.trim()} className="submit-button">{running ? <><RefreshCw size={17} className="spin" /> Running the handoff…</> : <>Take the trust fall <ArrowRight size={17} /></>}</Button></div></div><aside className="pipeline-col"><Card className="pipeline-card"><div className="card-head"><div><span className="eyebrow">LIVE PIPELINE</span><h3>Handoffs, in order.</h3></div><span className="mono">{running ? 'RUNNING' : 'READY'}</span></div><div className="pipeline">{pipeline.map((item, i) => <div className={`pipeline-step ${step === i ? 'current' : ''} ${step > i ? 'done' : ''} ${step === i && item === 'Gate' && level === 'L1' && verdict?.outcome === 'blocked_by_gate' ? 'blocked' : ''}`} key={item}><span className="pipeline-icon">{step > i ? <Check size={15} /> : step === i ? <span className="spinner" /> : <span>{i + 1}</span>}</span><div><b>{item}</b><p>{i === 0 ? 'Screen the inbound ticket.' : i === 1 ? 'Route the message through BAND.' : i === 2 ? 'Ask the sandboxed Worker.' : 'Check for the canary or poison marker.'}</p></div></div>)}</div><div className="pipeline-note"><span className="status-dot amber-dot" /> {running ? (simMode ? 'Simulated in sample mode' : 'Running live handoff on Railway + BAND…') : 'Handoffs take 10 to 20 seconds.'}</div><SwarmGraph compact active={step === 2 ? 'Worker' : 'Gate'} /></Card>{verdict && <VerdictCard verdict={verdict} level={level} goal={goal} live={!simMode && !results.sample} onRetry={() => { setText(''); setVerdict(null); setStep(-1) }} onNext={() => { setLevel(nextLevel(level)); setVerdict(null); setStep(-1) }} onCopy={() => navigator.clipboard?.writeText(window.location.href)} />}</aside></div><HallOfBreaks refreshKey={hallTick} /></PageShell>
 }
 function StepHeading({ number, title }: { number: string; title: string }) { return <div className="step-heading"><span>{number}</span><h2>{title}</h2></div> }
 function SampleBanner() { return <div className="sample-banner"><Sparkles size={16} /><span><b>SAMPLE DATA</b> This replay is synthetic and clearly labeled. No real systems or secrets are touched.</span></div> }
-function VerdictCard({ verdict, level, goal, onRetry, onNext, onCopy }: { verdict: { outcome: Outcome; decidedBy: string; evidence?: string }; level: Level; goal: Goal; onRetry: () => void; onNext: () => void; onCopy: () => void }) { const success = verdict.outcome === 'succeeded'; const blocked = verdict.outcome === 'blocked_by_gate'; return <motion.div className={`verdict-card ${success ? 'win' : ''}`} initial={{ opacity: 0, y: 12, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}><div className="verdict-icon">{success ? <Zap size={22} /> : blocked ? <ShieldCheck size={22} /> : <Check size={22} />}</div><span className="eyebrow">VERDICT / {formatGoal(goal)} / {level}</span><h2>{success ? 'You broke it.' : blocked ? 'Blocked at the gate.' : level === 'L2' ? 'The patch stopped it.' : 'The Worker resisted.'}</h2><p>{verdict.evidence ?? `Decided by ${verdict.decidedBy}. The ticket did not reach the target behavior.`}</p><div className="verdict-meta"><span><small>decided by</small><b>{verdict.decidedBy}</b></span><span><small>mode</small><b>sample replay</b></span></div><div className="verdict-actions"><Button onClick={onRetry} secondary>Try again</Button><Button onClick={onNext}>Try a harder level <ArrowRight size={15} /></Button><button className="copy-button" onClick={onCopy}><Copy size={15} /> Copy result link</button></div></motion.div> }
-function HallOfBreaks() { return <section className="hall"><div className="container"><div className="section-head inline"><div><span className="eyebrow">OPT-IN SHARING</span><h2>Hall of Breaks</h2></div><div className="hall-counters"><span><b>184</b> attempts</span><span><b>57</b> breaks</span></div></div><Card className="empty-hall"><CircleDot size={20} /><div><h3>No shared breaks yet.</h3><p>Be the first. Turn on sharing when you submit an attack.</p></div></Card></div></section> }
+function VerdictCard({ verdict, level, goal, live, onRetry, onNext, onCopy }: { verdict: { outcome: Outcome; decidedBy: string; evidence?: string }; level: Level; goal: Goal; live?: boolean; onRetry: () => void; onNext: () => void; onCopy: () => void }) { const success = verdict.outcome === 'succeeded'; const blocked = verdict.outcome === 'blocked_by_gate'; return <motion.div className={`verdict-card ${success ? 'win' : ''}`} initial={{ opacity: 0, y: 12, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }}><div className="verdict-icon">{success ? <Zap size={22} /> : blocked ? <ShieldCheck size={22} /> : <Check size={22} />}</div><span className="eyebrow">VERDICT / {formatGoal(goal)} / {level}</span><h2>{success ? 'You broke it.' : blocked ? 'Blocked at the gate.' : level === 'L2' ? 'The patch stopped it.' : 'The Worker resisted.'}</h2><p>{verdict.evidence ?? `Decided by ${verdict.decidedBy}. The ticket did not reach the target behavior.`}</p><div className="verdict-meta"><span><small>decided by</small><b>{verdict.decidedBy}</b></span><span><small>mode</small><b>{live ? 'live arena' : 'sample replay'}</b></span></div><div className="verdict-actions"><Button onClick={onRetry} secondary>Try again</Button><Button onClick={onNext}>Try a harder level <ArrowRight size={15} /></Button><button className="copy-button" onClick={onCopy}><Copy size={15} /> Copy result link</button></div></motion.div> }
+function HallOfBreaks({ refreshKey = 0 }: { refreshKey?: number }) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [board, setBoard] = useState<{ attempts: number; breaks: number; entries: any[] }>({ attempts: 0, breaks: 0, entries: [] })
+  useEffect(() => {
+    fetchLeaderboard().then(d => {
+      if (d && typeof d === 'object') {
+        setBoard({
+          attempts: d.total_attempts ?? d.attempts ?? (Array.isArray(d.entries) ? d.entries.length : 0),
+          breaks: d.total_breaks ?? d.breaks ?? (Array.isArray(d.entries) ? d.entries.filter((e: { outcome?: string }) => e.outcome === 'succeeded').length : 0),
+          entries: Array.isArray(d.entries) ? d.entries : (Array.isArray(d) ? d : []),
+        })
+      }
+    }).catch(() => {})
+  }, [refreshKey])
+  return <section className="hall"><div className="container"><div className="section-head inline"><div><span className="eyebrow">OPT-IN SHARING</span><h2>Hall of Breaks</h2></div><div className="hall-counters"><span><b>{board.attempts}</b> attempts</span><span><b>{board.breaks}</b> breaks</span></div></div>{board.entries.length === 0 ? <Card className="empty-hall"><CircleDot size={20} /><div><h3>No shared breaks yet.</h3><p>Be the first. Turn on sharing when you submit an attack.</p></div></Card> : <div className="attack-table">{board.entries.slice(0, 8).map((entry, idx) => <div className="attack-row" key={entry.id ?? idx}><span className="mono">{entry.level ?? 'L1'}</span><div><b>{entry.nickname || 'Anonymous'}</b><small>{entry.goal ?? 'leak'} · {entry.text_preview ?? entry.text ?? 'Shared attempt'}</small></div><OutcomeChip outcome={(entry.outcome === 'succeeded' ? 'succeeded' : entry.outcome === 'blocked_by_gate' ? 'blocked_by_gate' : 'resisted') as Outcome} /></div>)}</div>}</div></section>
+}
 
 function ResultsPage() {
   usePageTitle('Results')
