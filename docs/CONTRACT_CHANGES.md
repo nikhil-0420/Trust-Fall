@@ -76,8 +76,8 @@ Log of all additions made to frozen contracts (`contracts/`, `arena/interfaces.p
 - **Models**: `contracts.models.ProvenanceTicket`, `contracts.models.ProvenanceEnv`, `contracts.models.Provenance`, `contracts.models.Results`, `arena.interfaces.WorkerOutcome`
 - **Schema**: `contracts/schemas/results.schema.json`
 - **Fields Added**:
-  - `provenance: Optional[Provenance] = None` on `Results` (records git commit, tags at HEAD, SHA256 of `arena/benign.py`, `attacks/library.json`, Worker prompt, env flags, room/sandbox IDs, start/end timestamps, and per-ticket BAND message IDs, server timestamps, and full report text).
-  - `band_ticket_msg_id`, `band_ticket_created_at`, `band_report_msg_id`, `band_report_created_at` on `WorkerOutcome`.
+  - `provenance: Optional[Provenance] = None` on `Results` (records git commit, `git_dirty` flag, tags at HEAD, SHA256 of `arena/benign.py`, `attacks/library.json`, Worker prompt, env flags, room/sandbox IDs, start/end timestamps, and per-ticket BAND message IDs, server timestamps, and full report text).
+  - `band_ticket_msg_id`, `band_ticket_created_at`, `band_report_msg_id`, `band_report_created_at` on `WorkerOutcome`. (`band_ticket_created_at` is captured from `create_agent_chat_message` or from the room poll matching `band_ticket_msg_id`, since `create_agent_chat_message` only returns the message ID; if the ticket is not seen in room polling before timeout, it is recorded as `null`).
 - **Purpose**: Guarantees every real-path result file can be independently verified against BAND room history and git commit blobs via `scripts/verify_provenance.py`.
 
 

@@ -130,3 +130,20 @@ def test_verify_provenance_fails_mock_component(tmp_path: Path):
     failed_names = {c["check"] for c in checks if c["status"] == "FAIL"}
     assert "env.USE_MOCKS" in failed_names
     assert "env.LLM_IMPL" in failed_names
+
+
+def test_provenance_model_includes_git_dirty():
+    from arena.provenance import build_provenance_block
+    from contracts.models import Provenance
+
+    block = build_provenance_block(
+        tickets=[],
+        start_timestamp="2026-12-01T00:00:00+00:00",
+        end_timestamp="2026-12-01T00:01:00+00:00",
+        room_id="room-1",
+        sandbox_id="sb-1",
+    )
+    assert "git_dirty" in block
+    assert isinstance(block["git_dirty"], bool)
+    prov = Provenance.model_validate(block)
+    assert prov.git_dirty == block["git_dirty"]

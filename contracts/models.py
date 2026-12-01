@@ -248,6 +248,7 @@ class ProvenanceEnv(BaseModel):
 class Provenance(BaseModel):
     model_config = ConfigDict(extra="allow")
     git_commit: str
+    git_dirty: bool = False
     tags_at_head: List[str] = Field(default_factory=list)
     benign_py_sha256: str
     attacks_library_sha256: str

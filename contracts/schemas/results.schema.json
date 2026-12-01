@@ -369,6 +369,11 @@
           "title": "Git Commit",
           "type": "string"
         },
+        "git_dirty": {
+          "default": false,
+          "title": "Git Dirty",
+          "type": "boolean"
+        },
         "tags_at_head": {
           "items": {
             "type": "string"

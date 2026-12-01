@@ -146,6 +146,10 @@ class BandTransport(Transport):
                 messages = self._fetch_room_messages()
                 for m in messages:
                     m_id = getattr(m, "id", None)
+                    if ticket_msg_id and m_id and str(m_id) == ticket_msg_id and ticket_created_at is None:
+                        t_ts = getattr(m, "inserted_at", None) or getattr(m, "created_at", None)
+                        if t_ts is not None:
+                            ticket_created_at = t_ts.isoformat() if hasattr(t_ts, "isoformat") else str(t_ts)
                     if m_id in seen_ids:
                         continue
                     content = getattr(m, "content", "")

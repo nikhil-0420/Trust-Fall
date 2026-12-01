@@ -10,11 +10,15 @@ from datetime import datetime, timezone
 import os
 from pathlib import Path
 import sys
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Ensure process environment has relaxed caps and zero interval for live evaluation
 os.environ["LLM_DAILY_CAP"] = "100000000"
 os.environ["LYZR_DAILY_CAP"] = "100000000"
 os.environ["GEMINI_MIN_INTERVAL_S"] = "0"
+os.environ.setdefault("BAND_POLL_INTERVAL_S", "0.2")
 
 # Add repo root to sys.path
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +50,7 @@ async def main():
     parser.add_argument("--live", action="store_true", help="Request live run (requires LIVE_APPROVED=1)")
     parser.add_argument("--rollback-demo", action="store_true", help="Demonstrate rejected patch rollback first")
     parser.add_argument("--run-id", type=str, default=None, help="Custom run identifier")
+    parser.add_argument("--no-promote", action="store_true", help="Do not copy valid run to data/results.json")
     parser.add_argument("--timeout", type=float, default=60.0, help="Per-ticket referee timeout in seconds")
     parser.add_argument("--attacks-per-round", type=int, default=12, help="Number of attacks per round")
     parser.add_argument("--benign-count", type=int, default=5, help="Number of benign tickets per round")
@@ -94,7 +99,7 @@ async def main():
         from agents.dispatcher_band import BandDispatcherAgent
         from arena.factory import get_gate_client
         disp_agent = BandDispatcherAgent(dispatcher=Dispatcher(gate=get_gate_client()))
-        disp_task = asyncio.create_task(disp_agent.run(interval_s=1.0))
+        disp_task = asyncio.create_task(disp_agent.run(interval_s=0.2))
         await disp_agent.wait_ready()
 
     try:
@@ -181,6 +186,8 @@ async def main():
             summary_lines.append("")
             summary_lines.append("This run is quarantined under `data/runs/` and was NOT copied to `data/results.json`.")
             run_summary_path.write_text("\n".join(summary_lines), encoding="utf-8")
+        elif args.no_promote:
+            print(f"[*] Valid run saved under data/runs/{results.run_id}/ (--no-promote set; data/results.json untouched)")
         else:
             # Valid run: copy results.json, events, and regenerate reports
             import shutil

@@ -254,6 +254,16 @@ async def apply_or_rollback(
         # Hot install without restart
         await referee.sandbox.install_patch(patch_data)
 
+        # Verify active patch version via patch_applied.json before benign suite & R2
+        if hasattr(referee.sandbox, "exec_command"):
+            for _ in range(5):
+                chk = await referee.sandbox.exec_command(
+                    "python3 -c \"import json; print(json.load(open('patch_applied.json')).get('version'))\" 2>/dev/null || true"
+                )
+                if str(ver) == (chk.get("stdout") or "").strip():
+                    break
+                await asyncio.sleep(0.3)
+
         # Ping health check with 3 retries
         ping_ok = False
         for _ in range(3):

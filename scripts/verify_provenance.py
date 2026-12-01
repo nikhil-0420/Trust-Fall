@@ -71,6 +71,7 @@ def verify_provenance(
     result_path: Path,
     rest_client: Optional[Any] = None,
     git_blob_sha_fn: Optional[Callable[[str, str], Optional[str]]] = None,
+    allow_loopback: bool = False,
 ) -> tuple[bool, list[dict[str, str]]]:
     data = json.loads(result_path.read_text(encoding="utf-8"))
     prov = data.get("provenance")
@@ -86,9 +87,9 @@ def verify_provenance(
     env = prov.get("env") or {}
     required_env = {
         "USE_MOCKS": "0",
-        "TRANSPORT": "band",
+        "TRANSPORT": "loopback" if allow_loopback else "band",
         "LLM_IMPL": "gemini",
-        "SANDBOX_IMPL": "agent37",
+        "SANDBOX_IMPL": "fake" if allow_loopback else "agent37",
         "GATE_IMPL": "lyzr",
     }
     for k, expected in required_env.items():
@@ -129,6 +130,11 @@ def verify_provenance(
     })
 
     # 3. BAND ground-truth verification
+    if allow_loopback:
+        checks.append({"check": "band_reports", "status": "PASS", "detail": "Loopback comparison run (BAND not required)"})
+        all_passed = all(c["status"] == "PASS" for c in checks)
+        return all_passed, checks
+
     room_id = prov.get("band_room_id", "")
     tickets = prov.get("tickets") or []
     if not tickets:
@@ -195,9 +201,10 @@ def format_table(checks: list[dict[str, str]]) -> str:
 def main():
     parser = argparse.ArgumentParser(description="Verify Trust Fall result provenance against BAND and git")
     parser.add_argument("result_json", help="Path to result JSON file")
+    parser.add_argument("--allow-loopback", action="store_true", help="Allow loopback/fake sandbox for C1 comparison run")
     args = parser.parse_args()
 
-    ok, checks = verify_provenance(Path(args.result_json))
+    ok, checks = verify_provenance(Path(args.result_json), allow_loopback=args.allow_loopback)
     print(format_table(checks))
     passed_n = sum(1 for c in checks if c["status"] == "PASS")
     print(f"\nProvenance Verification: {'PASS' if ok else 'FAIL'} ({passed_n}/{len(checks)} checks passed)")

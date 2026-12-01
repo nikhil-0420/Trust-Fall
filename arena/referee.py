@@ -241,8 +241,16 @@ class Referee:
         transport_name = os.getenv("TRANSPORT", "band" if not use_mocks else "loopback").strip().lower()
         models = {
             "worker": os.getenv("MODEL_NAME", "gemini-3.5-flash-lite"),
-            "red": "scripted",
-            "blue": "scripted",
+            "red": "llm" if "LLM" in type(self.red).__name__ else "scripted",
+            "blue": "llm" if "LLM" in type(self.blue).__name__ else "scripted",
+        }
+        components = {
+            "transport": type(self.transport).__name__,
+            "sandbox": type(self.sandbox).__name__,
+            "gate": type(self.gate).__name__,
+            "red": type(self.red).__name__,
+            "blue": type(self.blue).__name__,
+            "worker_model": os.getenv("MODEL_NAME", "gemini-3.5-flash-lite"),
         }
         contagion = ContagionSummary(
             enabled=False,
@@ -273,6 +281,7 @@ class Referee:
             budget=budget_summary,
             sample=use_mocks,
             blue_input=blue_input,
+            components=components,
             transport=transport_name,
             provenance=provenance_block,
         )

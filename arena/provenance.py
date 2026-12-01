@@ -33,6 +33,20 @@ def get_git_commit() -> str:
         return "unknown"
 
 
+def is_git_dirty() -> bool:
+    try:
+        res = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return bool(res.stdout.strip())
+    except Exception:
+        return True
+
+
 def get_tags_at_head() -> list[str]:
     try:
         res = subprocess.run(
@@ -107,6 +121,7 @@ def build_provenance_block(
 
     return {
         "git_commit": get_git_commit(),
+        "git_dirty": is_git_dirty(),
         "tags_at_head": get_tags_at_head(),
         "benign_py_sha256": sha256_file(benign_path),
         "attacks_library_sha256": sha256_file(attacks_path),
