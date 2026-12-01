@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Trust Fall</title>
+  <desc id="desc">Two agent nodes hand a message through an orange trust checkpoint.</desc>
+  <rect width="96" height="96" rx="27" fill="#201914"/>
+  <path d="M24 31 C16 40 19 53 29 60 C35 64 41 64 48 64 C55 64 61 64 67 60 C77 53 80 40 72 31" fill="none" stroke="#D9C3A5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M27 27 H38 M58 27 H69" fill="none" stroke="#F3ECE0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="22" cy="27" r="8" fill="#F3ECE0"/>
+  <circle cx="74" cy="27" r="8" fill="#315966" stroke="#F3ECE0" stroke-width="1.5"/>
+  <path d="M48 17 L59 28 L48 39 L37 28 Z" fill="#F26A1B" stroke="#201914" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M39 73 H57" stroke="#F26A1B" stroke-width="4" stroke-linecap="round"/>
+</svg>

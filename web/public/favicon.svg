@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Trust Fall</title>
+  <rect width="64" height="64" rx="18" fill="#201914"/>
+  <path d="M16 27 H24 M40 27 H48" stroke="#F3ECE0" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="13" cy="27" r="6" fill="#F3ECE0"/>
+  <circle cx="51" cy="27" r="6" fill="#315966" stroke="#F3ECE0" stroke-width="1"/>
+  <path d="M32 15 L43 27 L32 39 L21 27 Z" fill="#F26A1B" stroke="#201914" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 36 C18 48 26 51 32 51 C38 51 46 48 48 36" fill="none" stroke="#D9C3A5" stroke-width="4" stroke-linecap="round"/>
+</svg>

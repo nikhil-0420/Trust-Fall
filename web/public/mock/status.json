@@ -1,0 +1,1 @@
+{"mode":"replay","worker":"up","queue_depth":0,"levels":{"L0":true,"L1":true,"L2":true},"budget":{"llm_used":64,"llm_cap":100,"lyzr_used":30,"lyzr_cap":60}}
