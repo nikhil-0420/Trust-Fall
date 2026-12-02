@@ -20,7 +20,7 @@
 
 ## 🎬 Pitch Video
 
-[![Watch Pitch Video](https://img.shields.io/badge/Watch%20Pitch%20Video-MP4%20(8.6%20MB)-6C47FF?style=for-the-badge&logo=youtube&logoColor=white)](assets/trust-fall-pitch.mp4)
+https://github.com/user-attachments/assets/813b3c96-32ef-4f30-9b98-502ef3d9d4bf
 
 - **Direct file:** [`assets/trust-fall-pitch.mp4`](assets/trust-fall-pitch.mp4) ([Download raw](https://github.com/nikhil-0420/Trust-Fall/raw/main/assets/trust-fall-pitch.mp4))
 
