@@ -18,6 +18,14 @@
 
 ---
 
+## 🎬 Pitch Video
+
+[![Watch Pitch Video](https://img.shields.io/badge/Watch%20Pitch%20Video-MP4%20(8.6%20MB)-6C47FF?style=for-the-badge&logo=youtube&logoColor=white)](assets/trust-fall-pitch.mp4)
+
+- **Direct file:** [`assets/trust-fall-pitch.mp4`](assets/trust-fall-pitch.mp4) ([Download raw](https://github.com/nikhil-0420/Trust-Fall/raw/main/assets/trust-fall-pitch.mp4))
+
+---
+
 ## 📌 Overview
 
 Multi-agent systems fail at handoffs. Even when an individual model looks helpful and safe, an untrusted customer ticket can survive into persistent memory, bypass a neighbor's context boundary, or trick an accommodating worker into leaking an internal token.
